@@ -15,7 +15,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'eu2'))
 LANGUAGES = {'en': 0, 'es': 5, 'pt': 6, 'sv': 7, 'da': 8}
-from revisions import source as revision_source, PROFILES, active, stage_mods
+from revisions import source as revision_source, PROFILES, active
 CODE_KEYS = {
     0x80022c34,0x80022d68,0x80022e44,0x80022e78,0x80022e80,
     0x80022f94,0x80022f9c,0x80022fe8,0x80022ff0,0x80023068,
@@ -68,7 +68,8 @@ def generate(reference_disc=None, revision=None, output=None):
                 if hashlib.sha256(raw[at-16:at+16]).hexdigest() != digest:
                     raise ValueError('Area instruction contract changed: '+pc)
 
-    if reference_disc is None: stage_mods()
+    # The declared revisions.py generator stages revision-bound mod catalogs
+    # into its explicit build-tree output independently of these code bindings.
     out = (output or ROOT/'build-eu2-seamless/generated/widescreen').resolve()
     out.mkdir(parents=True,exist_ok=True)
     header = '''/* Generated SCES-01331 adapter; every callback checks original state. */
