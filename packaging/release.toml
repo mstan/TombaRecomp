@@ -6,7 +6,7 @@
 "exe_name" = "TombaRecomp"
 "version_file" = "VERSION"
 "player_game_toml" = "packaging/release/game.toml"
-"backend_catalog" = "packaging/regions/combined-launch.toml"
+"backend_catalog" = "packaging/regional-launch.toml"
 
 ["build"]
 "cmake_args" = ["-DPSX_RECOMP_UI=ON", "-DPSX_ENABLE_VULKAN=OFF", "-DPSX_GL_BATCH_IMPL=HLE", "-DTOMBA_GEOMETRY_IMPL=HLE", "-DTOMBA_GEOMETRY_FLAT_TRIANGLE=ON", "-DTOMBA_NATIVE_IDLE_WAIT=ON"]
