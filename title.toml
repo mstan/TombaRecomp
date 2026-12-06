@@ -1,0 +1,24 @@
+["title"]
+"executable" = "TombaRecomp"
+"window_title" = "Tomba!"
+"diagnostics_id" = "tomba.diagnostics"
+"cover" = "launcher_assets/img/boxart.tga"
+"widescreen_mod" = "tomba.enhancement.widescreen"
+
+["build"]
+"netplay" = false
+"hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
+"native_idle_wait_sites" = ["0x80067DA0", "0x80067DEC", "0x80016588"]
+"excluded_builtin_mods" = ["psx.enhancement.hd-textures", "psx.enhancement.8mb-ram"]
+"memory_card_manager" = true
+
+["build"."source_definitions"]
+"src/hle/tomba_geometry_hle.c" = ["TOMBA_GEOMETRY_FLAT_TRIANGLE=1"]
+
+[["build"."guest_implementations"]]
+"name" = "tomba_geometry"
+"generated_globs" = ["@GENERATED@/SCUS_942.36_full_*.c"]
+"symbols" = ["func_80024EEC", "func_800251C0", "func_800253C8", "func_80024CFC"]
+"hle_sources" = ["src/hle/tomba_geometry_hle.c"]
+"reference_prefix" = "tomba_lle_"
+"snapshot_tag" = "0x54474802"

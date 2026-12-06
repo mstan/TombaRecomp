@@ -65,10 +65,10 @@ Important files:
 - `game.toml`: Tomba runtime / recompiler / video / controller / widescreen config.
 - `game_options.toml`: in-game OPTION settings that persist across launches.
 - `seeds/`: Ghidra-derived function starts and game-specific seed data.
-- `tools/regen.sh` (macOS/Linux) / `tools/regen.ps1` (Windows): regenerates the
+Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
   Tomba recompiled C output by invoking the framework recompiler.
 - `packaging/release.toml`: title configuration for the shared release command.
-- `tools/package_regions.py --channel public`: uses the shared builder for USA,
+Shared developer entry: `python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN`.
   EU1, EU2 (original or Rev 1), and Japanese Windows players
   from release builds and their original-disc AOT audit receipts.
 - `packaging/linux/`: metadata for the experimental Linux AppImage.
@@ -259,9 +259,9 @@ emits the settings-persistence hook and widescreen sites):
 
 ```sh
 # macOS / Linux:
-sh tools/regen.sh
+Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
 # Windows (PowerShell):
-pwsh tools/regen.ps1
+Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
 # ...or, on any platform, invoke the recompiler directly:
 psxrecomp/recompiler/build/psxrecomp-game --config game.toml
 ```
@@ -442,3 +442,5 @@ The release executable and bundled `cache` folder contain statically recompiled
 <p align="center">
   <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
 </p>
+
+Regional developer builds use the same engine entry with `--manifest title_eu.toml`, `title_eu2.toml`, `title_eu2_rev1.toml`, or `title_jp.toml` and `--mode release`. Package each with the shared packager and the matching `packaging/regions/*.toml`. Original-disc profile generators emit metadata only; the engine generates, compiles, audits and stages their native caches.

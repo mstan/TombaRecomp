@@ -46,9 +46,11 @@ def write_standalone_catalog(destination, revision=None):
     (Path(destination)/'regional-launch.toml').write_text(text,encoding='utf-8',newline='\n')
 
 
-def stage_mods():
+def stage_mods(destination=None):
     """Bind declarations to the same checked revision as the compiled hooks."""
-    target = ROOT / 'build-eu2-seamless/generated/mods'
+    target = Path(destination or ROOT / 'build-eu2-seamless/generated/mods').resolve()
+    if not target.is_relative_to(ROOT / 'build'):
+        raise ValueError('Regional catalog output must stay in the build tree')
     shutil.copytree(ROOT/'eu2/mods', target, dirs_exist_ok=True)
     for manifest in target.glob('packages/*/*/manifest.toml'):
         if 'tombi.enhancement.language-confirmation' in manifest.parts and active()!='original':
@@ -60,3 +62,10 @@ def stage_mods():
         text = text.replace(PROFILES['original']['sha256'], PROFILES[active()]['sha256'])
         manifest.write_text(text, encoding='utf-8', newline='\n')
     return target
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Generate revision-bound mod declarations')
+    parser.add_argument('--output', type=Path, required=True)
+    stage_mods(parser.parse_args().output)

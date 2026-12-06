@@ -1,0 +1,66 @@
+["game"]
+"name" = "Tombi! Europe Rev 1"
+"id" = "SCES-01330"
+"players" = 1
+"exe" = "disc/SCES_013.30"
+"disc" = "disc/Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).cue"
+"load_address" = "0x80010000"
+"entry_pc" = "0x8001E1F4"
+"text_size" = "0x0009E800"
+"stack_base" = "0x801FFFF0"
+
+["prepare_disc"]
+"out_dir" = "disc"
+"bin_name" = "Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).bin"
+"cue_name" = "Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).cue"
+"boot_exe" = "SCES_013.30"
+"known_sizes" = [492370032]
+"known_md5" = ["5029ec8fee56ec6bb6316bd16ee77d54"]
+"known_sha1" = ["2505d958b4439d04844cadd3f968fc7432a48e00"]
+"extra_files" = ["EXE/MAIN0.EXE", "EXE/MAIN1.EXE", "EXE/MAIN2.EXE", "EXE/MAIN3.EXE", "EXE/MAIN4.EXE"]
+
+["recompiler"]
+"mod_instruction_sites" = ["0x800263B4"]
+"bios_config" = "psxrecomp/bios/SCPH1001.toml"
+"seeds" = "eu/seeds/boot.txt"
+"out_dir" = "build/generated/eu/boot"
+"strict" = true
+"mod_function_entry_funcs" = ["0x800171B8", "0x80017238", "0x8001BE1C", "0x8005042C", "0x8002235C", "0x80022630", "0x80022838", "0x8005E634", "0x8004C1EC", "0x80063C4C"]
+
+["runtime"]
+"window_title" = "Tombi! Europe Rev 1"
+"memcard_dir" = "saves/SCES-01330"
+"overlay_cache" = true
+
+["video"]
+"renderer" = "opengl"
+"aspect_ratio" = "4:3"
+"auto_skip_fmv" = false
+"offer_skip_fmv" = false
+"fmv_skip_total_table" = 2147974928
+"fmv_skip_movie_id" = 528482765
+"fmv_skip_end_total" = 3
+
+["controller"]
+"default_mode" = "digital"
+"multitap_analog" = true
+
+["widescreen"]
+"offer" = false
+"adaptive_view" = true
+"native_wide" = true
+"sprite_tag_funcs" = ["0x8005E634"]
+"sprite_anchor_addr" = "0x1F800070"
+
+["widescreen"."cull"]
+"guard_pixels" = 32
+"activation_guard_pixels" = 32
+"bias_sites" = ["0x800202E8", "0x80020404", "0x80020458", "0x800204D8"]
+"range_sites" = ["0x800202F0", "0x8002040C", "0x80020460", "0x800204E0"]
+"a1_sites" = ["0x800200A4", "0x800201D8", "0x8002056C"]
+"auto_screen_x" = true
+"screen_h_imms" = ["0x100", "0x101", "0xE0", "0xF1"]
+"auto_backdrop" = true
+
+["launcher"]
+"quick_controls" = false
