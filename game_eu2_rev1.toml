@@ -20,6 +20,7 @@
 "extra_files" = ["EXE/MAIN0.EXE", "EXE/MAIN5.EXE", "EXE/MAIN6.EXE", "EXE/MAIN7.EXE", "EXE/MAIN8.EXE"]
 
 ["recompiler"]
+"main_codegen_config" = "game_eu2_rev1_boot.toml"
 "mod_instruction_sites" = ["0x800263B4"]
 "bios_config" = "psxrecomp/bios/SCPH1001.toml"
 "seeds" = "eu2/seeds/boot.txt"

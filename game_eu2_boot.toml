@@ -1,0 +1,61 @@
+# Boot image only; MAIN overlay settings remain in game_eu2.toml.
+["game"]
+"name" = "Tombi! (Europe, SCES-01331)"
+"id" = "SCES-01331"
+"players" = 1
+"exe" = "disc/eu2/SCES_013.31"
+"disc" = "disc/eu2/disc.cue"
+"load_address" = "0x80010000"
+"entry_pc" = "0x8001E1F8"
+"text_size" = "0x0009E800"
+"stack_base" = "0x801FFFF0"
+
+["prepare_disc"]
+"out_dir" = "disc/eu2"
+"bin_name" = "disc.bin"
+"cue_name" = "disc.cue"
+"boot_exe" = "SCES_013.31"
+"known_sizes" = [492306528]
+"known_md5" = ["5cbbd8800409d992ce4b6d0df4bd7fab"]
+"known_sha1" = ["684dbf0ad03f872511046d40d3cc85b17d839dbf"]
+"extra_files" = ["EXE/MAIN0.EXE", "EXE/MAIN5.EXE", "EXE/MAIN6.EXE", "EXE/MAIN7.EXE", "EXE/MAIN8.EXE"]
+
+["recompiler"]
+"mod_instruction_sites" = ["0x80026368"]
+"bios_config" = "psxrecomp/bios/SCPH1001.toml"
+"seeds" = "eu2/seeds/boot.txt"
+"out_dir" = "build/generated/eu2/boot"
+"strict" = true
+"mod_function_entry_funcs" = ["0x800171B8", "0x80017238", "0x8001BE1C", "0x80022310", "0x800225E4", "0x800227EC", "0x8004C280", "0x800504A8", "0x800504C0", "0x8005E618", "0x8005E630", "0x80063C30", "0x80063C48"]
+
+["runtime"]
+"window_title" = "Tombi! (Europe, SCES-01331)"
+"memcard_dir" = "saves/SCES-01331"
+"overlay_cache" = true
+
+["video"]
+"renderer" = "opengl"
+"vsync" = "off"
+"fullscreen" = 0
+"low_latency_input" = true
+"render_thread" = false
+"present_thread" = false
+"frame_generation" = false
+"frame_interpolation" = false
+"internal_resolution" = "1080p"
+"pgxp_mod_only" = true
+"offer_vulkan" = false
+"offer_render_pipeline" = false
+"offer_frame_interpolation" = false
+"aspect_ratio" = "4:3"
+"auto_skip_fmv" = false
+"offer_skip_fmv" = false
+
+["controller"]
+"default_mode" = "digital"
+
+["widescreen"]
+"offer" = false
+
+["launcher"]
+"quick_controls" = false

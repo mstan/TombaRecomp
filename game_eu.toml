@@ -20,6 +20,7 @@
 "extra_files" = ["EXE/MAIN0.EXE", "EXE/MAIN1.EXE", "EXE/MAIN2.EXE", "EXE/MAIN3.EXE", "EXE/MAIN4.EXE"]
 
 ["recompiler"]
+"main_codegen_config" = "game_eu_boot.toml"
 "mod_instruction_sites" = ["0x800263B4"]
 "bios_config" = "psxrecomp/bios/SCPH1001.toml"
 "seeds" = "eu/seeds/boot.txt"
