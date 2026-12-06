@@ -21,6 +21,8 @@
 # the option overlay) is untouched, so the player can still change settings; the
 # new values are saved on exit. Changing init_store_pc requires a regen.
 
+game_id = "SCUS-94236"
+
 [[option]]
 name = "message_speed"   # SLOW = 0, FAST = 1, AUTO = 2
 addr = "0x8009C9E4"
