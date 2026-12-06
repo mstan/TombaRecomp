@@ -13,7 +13,7 @@
 ["build"]
 "regenerate" = true
 "selective_pgo" = false
-"cmake_args" = ["-DPSX_TITLE_MANIFEST=title_eu.toml"]
+"cmake_args" = ["-DPSX_TITLE_MANIFEST=title_eu.toml", "-DTOMBA_REGION_PLAYER_CONFIG=game.toml"]
 
 ["aot"]
 "mode" = "cache"

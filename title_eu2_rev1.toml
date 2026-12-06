@@ -10,6 +10,7 @@
 "diagnostics_id" = "tomba.eu2_rev1.diagnostics"
 "widescreen_mod" = "tomba.enhancement.widescreen"
 "variants" = []
+"runtime_config_override" = "TOMBA_REGION_PLAYER_CONFIG"
 
 ["build"]
 "hook_globs" = []

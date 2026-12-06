@@ -1,40 +1,51 @@
-schema = 1
+"schema" = 1
 
-[product]
-name = "TombaRecomp"
-display_name = "Tomba! (USA)"
-exe_name = "TombaRecomp"
-version_file = "VERSION"
-player_game_toml = "packaging/release/game.toml"
+["product"]
+"name" = "TombaRecomp"
+"display_name" = "Tomba! (USA)"
+"exe_name" = "TombaRecomp"
+"version_file" = "VERSION"
+"player_game_toml" = "packaging/release/game.toml"
+"backend_catalog" = "packaging/regions/combined-launch.toml"
 
-[build]
-cmake_args = [
-  "-DPSX_RECOMP_UI=ON", "-DPSX_ENABLE_VULKAN=OFF",
-   "-DPSX_GL_BATCH_IMPL=HLE",
-  "-DTOMBA_GEOMETRY_IMPL=HLE", "-DTOMBA_GEOMETRY_FLAT_TRIANGLE=ON",
-  "-DTOMBA_NATIVE_IDLE_WAIT=ON",
-]
+["build"]
+"cmake_args" = ["-DPSX_RECOMP_UI=ON", "-DPSX_ENABLE_VULKAN=OFF", "-DPSX_GL_BATCH_IMPL=HLE", "-DTOMBA_GEOMETRY_IMPL=HLE", "-DTOMBA_GEOMETRY_FLAT_TRIANGLE=ON", "-DTOMBA_NATIVE_IDLE_WAIT=ON"]
 
-[aot]
-mode = "cache"
-profile = "aot/overlays.json"
-cps = false
+["aot"]
+"mode" = "cache"
+"profile" = "aot/overlays.json"
+"cps" = false
 
-[overlay_toolchain]
-ship = false
+["overlay_toolchain"]
+"ship" = false
 
-[diagnostics]
-game_id = "SCUS-94236"
-package_id = "tomba.diagnostics"
-allow_hd_textures = true
+["diagnostics"]
+"game_id" = "SCUS-94236"
+"package_id" = "tomba.diagnostics"
+"allow_hd_textures" = true
 
-[payload]
-start_here = "packaging/release/OPTIMIZATION_START_HERE.txt"
-files = ["README.md", "RELEASE_NOTES.md", "docs/ARCHIPELAGO.md", "docs/regional/audio-sync.md"]
+["payload"]
+"start_here" = "packaging/release/OPTIMIZATION_START_HERE.txt"
+"files" = ["README.md", "RELEASE_NOTES.md", "docs/ARCHIPELAGO.md", "docs/regional/audio-sync.md"]
 
-[linux]
-desktop_file = "packaging/linux/io.github.mstan.TombaRecomp.desktop"
-icon = "launcher_assets/img/boxart.tga"
-payload_dir = "tombarecomp"
-env_prefix = "TOMBA_RECOMP"
-prune_unreferenced_libs = true
+["linux"]
+"desktop_file" = "packaging/linux/io.github.mstan.TombaRecomp.desktop"
+"icon" = "launcher_assets/img/boxart.tga"
+"payload_dir" = "tombarecomp"
+"env_prefix" = "TOMBA_RECOMP"
+"prune_unreferenced_libs" = true
+
+[["backend"]]
+"config" = "packaging/regions/eu.toml"
+"destination" = "backends/SCES-01330"
+"platforms" = ["windows"]
+
+[["backend"]]
+"config" = "packaging/regions/eu2.toml"
+"destination" = "backends/SCES-01331"
+"platforms" = ["windows"]
+
+[["backend"]]
+"config" = "packaging/regions/jp.toml"
+"destination" = "backends/SLPS-01144"
+"platforms" = ["windows"]

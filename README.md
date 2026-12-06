@@ -444,3 +444,5 @@ The release executable and bundled `cache` folder contain statically recompiled
 </p>
 
 Regional developer builds use the same engine entry with `--manifest title_eu.toml`, `title_eu2.toml`, `title_eu2_rev1.toml`, or `title_jp.toml` and `--mode release`. Package each with the shared packager and the matching `packaging/regions/*.toml`. Original-disc profile generators emit metadata only; the engine generates, compiles, audits and stages their native caches.
+
+The default Windows recipe produces one package with the USA, EU1, original EU2 and Japanese compiled backends. The normal image picker chooses the exact matching original disc. Regional recipes remain available for individual developer builds; `eu2-rev1.toml` binds the alternate EU2 revision explicitly. Linux retains the existing USA package. All native caches are compiled and audited by the shared packager.
