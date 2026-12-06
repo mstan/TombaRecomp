@@ -28,6 +28,13 @@
 ["build"."source_definitions"]
 
 [["build"."generators"]]
+"script" = "eu/seamless_profiles.py"
+"arguments" = ["--output", "@BUILD@/regional/eu"]
+"outputs" = ["@BUILD@/regional/eu/eu_profiles.h", "@BUILD@/regional/eu/profiles.json"]
+"inputs" = ["disc/Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).bin"]
+"input_globs" = ["disc/EXE/MAIN*.EXE", "eu/*.py", "eu/seamless/profile.h"]
+
+[["build"."generators"]]
 "script" = "eu/boot_profile.py"
 "arguments" = ["--output", "@BUILD@/regional/eu/eu_boot_profile.inc"]
 "outputs" = ["@BUILD@/regional/eu/eu_boot_profile.inc"]

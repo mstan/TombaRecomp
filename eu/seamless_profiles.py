@@ -15,7 +15,10 @@ def fnv(data):
     return value
 
 
-def generate():
+def generate(output=None):
+    out = (output or ROOT/'build/regional/eu').resolve()
+    if not out.is_relative_to((ROOT/'build').resolve()):
+        raise ValueError('EU loader profile output must stay in the build tree')
     sys.path.insert(0,str(ROOT/'psxrecomp/tools'))
     from aot_overlay_pipeline import Disc
     disc=Disc(ROOT/'disc/Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).cue')
@@ -86,7 +89,6 @@ def generate():
         row['files_hash']=fnv(body[at:at+1119*8])
         row['fingerprint'] = fingerprints[lang]
         rows.append(row)
-    out = ROOT/'build-eu-seamless/generated'
     out.mkdir(parents=True, exist_ok=True)
     lines = [f'#define TOMBI_MAIN_IDENTITY_ADDRESS 0x{0x80010000+offset:08x}u',
              'static const TombiLoaderProfile eu_profiles[5] = {']
@@ -102,4 +104,8 @@ def generate():
     print('PASS: five instruction-bound EU loader profiles')
 
 
-if __name__ == '__main__': generate()
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path)
+    generate(parser.parse_args().output)
