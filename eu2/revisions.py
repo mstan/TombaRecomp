@@ -51,16 +51,31 @@ def stage_mods(destination=None):
     target = Path(destination or ROOT / 'build-eu2-seamless/generated/mods').resolve()
     if not target.is_relative_to(ROOT / 'build'):
         raise ValueError('Regional catalog output must stay in the build tree')
-    shutil.copytree(ROOT/'eu2/mods', target, dirs_exist_ok=True)
-    for manifest in target.glob('packages/*/*/manifest.toml'):
-        if 'tombi.enhancement.language-confirmation' in manifest.parts and active()!='original':
-            # Drop the whole package: a version folder without its manifest
-            # fails the staged mod catalog check.
-            shutil.rmtree(manifest.parent.parent)
-            continue # The original selector binding has not been verified for Rev 1.
-        text = manifest.read_text(encoding='utf-8')
-        text = text.replace(PROFILES['original']['sha256'], PROFILES[active()]['sha256'])
-        manifest.write_text(text, encoding='utf-8', newline='\n')
+    target.mkdir(parents=True, exist_ok=True)
+    marker = target / '.psx-regional-catalog'
+    if any(target.iterdir()) and not marker.is_file():
+        raise ValueError('Regional catalog output is not owned by this generator')
+    expected = set()
+    original = ROOT / 'eu2/mods'
+    for source_file in original.rglob('*'):
+        if not source_file.is_file():
+            continue
+        relative = source_file.relative_to(original)
+        if 'tombi.enhancement.language-confirmation' in relative.parts and active() != 'original':
+            continue # The original selector binding is not verified for Rev 1.
+        destination = target / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if source_file.name == 'manifest.toml':
+            text = source_file.read_text(encoding='utf-8')
+            text = text.replace(PROFILES['original']['sha256'], PROFILES[active()]['sha256'])
+            destination.write_text(text, encoding='utf-8', newline='\n')
+        else:
+            shutil.copy2(source_file, destination)
+        expected.add(relative)
+    for stale in target.rglob('*'):
+        if stale.is_file() and stale != marker and stale.relative_to(target) not in expected:
+            stale.unlink()
+    marker.write_text('Generated revision-bound mod catalog\n', encoding='utf-8')
     return target
 
 

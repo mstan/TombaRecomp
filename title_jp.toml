@@ -29,34 +29,34 @@
 [["build"."generators"]]
 "script" = "jp/seamless_profile.py"
 "arguments" = ["--output", "@BUILD@/regional/jp"]
-"outputs" = ["@BUILD@/regional/jp/jp_loader.c", "@BUILD@/regional/jp/eu_profiles.h"]
+"outputs" = ["@BUILD@/regional/jp/eu_profiles.h", "@BUILD@/regional/jp/jp_loader.c", "@BUILD@/regional/jp/jp_loader_tests.c", "@BUILD@/regional/jp/loader-contract.json"]
 "inputs" = []
-"input_globs" = ["jp/*.py", "src/mods/tomba_widescreen*", "eu/seamless/*.*", "disc/jp/**/*.EXE", "disc/jp/SLPS_011.44"]
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
 
 [["build"."generators"]]
 "script" = "jp/fmv_profile.py"
 "arguments" = ["--output", "@BUILD@/regional/jp"]
 "outputs" = ["@BUILD@/regional/jp/fmv-contract.json"]
 "inputs" = []
-"input_globs" = ["jp/*.py", "src/mods/tomba_widescreen*", "eu/seamless/*.*", "disc/jp/**/*.EXE", "disc/jp/SLPS_011.44"]
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
 
 [["build"."generators"]]
 "script" = "jp/widescreen_profile.py"
 "arguments" = ["--output", "@BUILD@/regional/jp"]
-"outputs" = ["@BUILD@/regional/jp/adapter/eu_widescreen.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_plugin.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_residency.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_scripts.c"]
+"outputs" = ["@BUILD@/regional/jp/adapter/eu_widescreen.c", "@BUILD@/regional/jp/adapter/eu_widescreen.h", "@BUILD@/regional/jp/adapter/tomba_widescreen_plugin.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_residency.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_scripts.c"]
 "inputs" = []
-"input_globs" = ["jp/*.py", "src/mods/tomba_widescreen*", "eu/seamless/*.*", "disc/jp/**/*.EXE", "disc/jp/SLPS_011.44"]
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
 
 [["build"."generators"]]
 "script" = "eu/seamless_catalog.py"
 "arguments" = ["--variant", "jp", "--output", "@BUILD@/regional/jp"]
-"outputs" = ["@BUILD@/regional/jp/eu_catalog.inc"]
+"outputs" = ["@BUILD@/regional/jp/catalog-report.json", "@BUILD@/regional/jp/eu_catalog.inc"]
 "inputs" = ["disc/jp/disc.bin"]
-"input_globs" = ["jp/*.py", "src/mods/tomba_widescreen*", "eu/seamless/*.*", "disc/jp/**/*.EXE", "disc/jp/SLPS_011.44"]
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
 
 [["build"."generators"]]
 "script" = "jp/aot_profile.py"
 "arguments" = ["--output", "@BUILD@/regional/jp/aot-profile.json", "--all-areas"]
 "outputs" = ["@BUILD@/regional/jp/aot-profile.json"]
 "inputs" = ["disc/jp/disc.bin"]
-"input_globs" = ["jp/*.py", "jp/*.json", "eu2/rev1/*.json"]
+"input_globs" = ["eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*.*", "tools/*.py"]
