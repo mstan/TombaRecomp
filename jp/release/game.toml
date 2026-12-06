@@ -23,7 +23,7 @@
 
 ["runtime"]
 "window_title" = "Ore! Tomba"
-"memcard_dir" = "saves/SLPS-01144"
+"memcard_dir" = "saves"
 "overlay_cache" = true
 "disc_speed" = "1x"
 "idle_skip" = false

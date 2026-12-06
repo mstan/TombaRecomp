@@ -24,7 +24,7 @@
 
 ["runtime"]
 "window_title" = "Tombi! (Europe)"
-"memcard_dir" = "saves/SCES-01330"
+"memcard_dir" = "saves"
 "overlay_cache" = true
 "disc_speed" = "1x"
 "idle_skip" = false

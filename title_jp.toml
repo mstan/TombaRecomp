@@ -7,7 +7,7 @@
 "game_config" = "game_jp.toml"
 "version_file" = "VERSION"
 "cover" = "jp/launcher_assets/img/boxart.tga"
-"diagnostics_id" = "tomba.jp.diagnostics"
+"diagnostics_id" = "tomba.diagnostics"
 "widescreen_mod" = "tomba.enhancement.widescreen"
 "variants" = []
 "runtime_config_override" = "TOMBA_REGION_PLAYER_CONFIG"
@@ -19,9 +19,10 @@
 "native_idle_wait_sites" = []
 "memory_card_manager" = true
 "pgxp" = true
+"excluded_builtin_mods" = ["psx.enhancement.8mb-ram"]
 "include_directories" = ["@BUILD@/regional/jp", "src/mods", "eu/seamless", "@BUILD@/regional/jp/adapter"]
 "catalog_output" = "@BUILD@/regional/jp/preloaded"
-"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency"]
+"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency", "mods/preloaded/packages/tomba.diagnostics"]
 "catalog_roots" = ["jp/mods"]
 "definitions" = ["TOMBA_SEAMLESS_CATALOG_HEADER=\"@BUILD@/regional/jp/eu_catalog.inc\"", "TOMBA_SEAMLESS_PACK_FORMAT=\"slps01144-gam-v1\""]
 

@@ -29,7 +29,7 @@
 
 ["runtime"]
 "window_title" = "Tombi! Europe Rev 1"
-"memcard_dir" = "saves/SCES-01330"
+"memcard_dir" = "saves"
 "overlay_cache" = true
 
 ["video"]

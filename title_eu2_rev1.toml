@@ -7,7 +7,7 @@
 "game_config" = "game_eu2_rev1.toml"
 "version_file" = "VERSION"
 "cover" = "eu/launcher_assets/img/boxart.tga"
-"diagnostics_id" = "tomba.eu2_rev1.diagnostics"
+"diagnostics_id" = "tomba.diagnostics"
 "widescreen_mod" = "tomba.enhancement.widescreen"
 "variants" = []
 "runtime_config_override" = "TOMBA_REGION_PLAYER_CONFIG"
@@ -21,7 +21,7 @@
 "pgxp" = false
 "include_directories" = ["@BUILD@/regional/eu2_rev1", "src/mods", "eu/seamless", "@BUILD@/regional/eu2_rev1/widescreen"]
 "catalog_output" = "@BUILD@/regional/eu2_rev1/preloaded"
-"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency"]
+"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency", "mods/preloaded/packages/tomba.diagnostics"]
 "catalog_roots" = ["@BUILD@/regional/eu2_rev1/mods"]
 "definitions" = ["TOMBA_SEAMLESS_CATALOG_HEADER=\"@BUILD@/regional/eu2_rev1/eu_catalog.inc\"", "TOMBA_SEAMLESS_PACK_FORMAT=\"sces01331-five-languages-gam-v1\""]
 
