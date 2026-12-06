@@ -259,9 +259,9 @@ emits the settings-persistence hook and widescreen sites):
 
 ```sh
 # macOS / Linux:
-Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
 # Windows (PowerShell):
-Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
 # ...or, on any platform, invoke the recompiler directly:
 psxrecomp/recompiler/build/psxrecomp-game --config game.toml
 ```

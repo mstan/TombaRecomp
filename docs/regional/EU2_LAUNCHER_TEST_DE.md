@@ -82,7 +82,7 @@ Interpreterpfad; ihre Producer-Prüfung wird nicht umgangen.
 Aus `source`, mit CMake/Ninja/Clang und Python 3.11+:
 
 ```powershell
-Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
 python -I -B eu2/smoke.py --build-dir build-eu2-launcher/native --config build-eu2-launcher/native/game.toml --seamless on --play --language en
 python -I -B tools/regional/test_eu2_launcher.py
 ```
