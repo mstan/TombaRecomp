@@ -30,14 +30,14 @@ bin directory. Keep temporary files, compiler caches and build outputs on the
 project's bulk-output drive.
 
 ```powershell
-python -I -B tools/build_regions.py --region us eu --plan
-python -I -B tools/build_regions.py --region us eu --check
-python -I -B tools/build_regions.py --region us eu --us-disc 'G:/owned/Tomba.cue' --eu-disc 'G:/owned/Tombi.cue' --jobs 3
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
 ```
 
 `--region eu2` selects the new SCES-01331 target and accepts `--eu2-disc`.
 `--region all` selects USA, EU1 and EU2; `both` retains its USA/EU1 meaning.
-The combined European launcher is built separately by `europe/build.py` and
+Shared developer entry: `python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN`.
 routes between its two serial-specific backends. See the EU2 guide above.
 
 `--plan` writes nothing. `--check` verifies the selected disc hashes and tool
@@ -59,7 +59,7 @@ provenance do not establish complete gameplay execution coverage.
 ## Package
 
 ```powershell
-python -I -B tools/package_regions.py --region all
+python psxrecomp/tools/package_title_release.py package --root . --channel public --bios ORIGINAL_SCPH1001.BIN
 ```
 
 `--us-build`/`--us-aot` and the EU counterparts select other build workspaces.
@@ -79,7 +79,7 @@ for renderer and guest-hook contracts.
 Build a separate private debug/differential executable for automation:
 
 ```powershell
-python -I -B eu/build_release.py --debug-tools --geometry-validation --build-dir build-eu-qa/native
+python psxrecomp/tools/title.py build --project-root . --mode release --disc ORIGINAL.cue --bios ORIGINAL_SCPH1001.BIN
 python -I -B eu/tests/test_sampled_gameplay.py --view Fit --name widescreen-fit
 python -I -B eu/tests/test_sampled_gameplay.py --view 21:9 --languages en --name widescreen-fixed
 python -I -B eu/tests/test_sampled_gameplay.py --view off --languages en --name widescreen-stock

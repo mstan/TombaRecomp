@@ -29,7 +29,7 @@ known_sha1 = [
 [recompiler]
 mod_instruction_sites = ["0x80028EEC"]
 seeds = "seeds/ghidra_funcs.txt"
-out_dir = "generated"
+out_dir = "build/generated/game"
 strict = true
 mod_function_entry_funcs = ["0x8005E08C", "0x8005A184", "0x800636A4"]
 

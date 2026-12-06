@@ -1,0 +1,23 @@
+[["profile"]]
+"id" = "SCUS-94236"
+"size" = 280193760
+"sha256" = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
+"backend" = "TombaRecomp.exe"
+
+[["profile"]]
+"id" = "SCES-01330"
+"size" = 492370032
+"sha256" = "25aa80a9f7000fc68a4621e17c60fd1505df540dd6ed383baac305c37087bce2"
+"backend" = "backends/SCES-01330/TombiRecompEU.exe"
+
+[["profile"]]
+"id" = "SCES-01331"
+"size" = 492306528
+"sha256" = "2eba3dfdd25f5d270d47f5fe408391971aa25ee09c6aac9874bba4e3bf6f32cc"
+"backend" = "backends/SCES-01331/TombiRecompEU2.exe"
+
+[["profile"]]
+"id" = "SLPS-01144"
+"size" = 289430064
+"sha256" = "fb5b8ea9e3bd328e88a6b8b8ecb0b493d0dda5a9b5f732a7a6e4c9b146d9cd2b"
+"backend" = "backends/SLPS-01144/TombaRecompJP.exe"

@@ -1,0 +1,63 @@
+"inherits" = "title.toml"
+
+["title"]
+"target" = "tomba-eu"
+"executable" = "TombiRecompEU"
+"window_title" = "Tombi! Europe Rev 1"
+"game_config" = "game_eu.toml"
+"version_file" = "eu/VERSION"
+"cover" = "eu/launcher_assets/img/boxart.tga"
+"diagnostics_id" = "tomba.eu.diagnostics"
+"widescreen_mod" = "tomba.enhancement.widescreen"
+"variants" = []
+"runtime_config_override" = "TOMBA_REGION_PLAYER_CONFIG"
+
+["build"]
+"hook_globs" = []
+"hook_sources" = ["src/mods/tomba_dispatch.c", "src/mods/tomba_seamless_prepare.cpp", "src/mods/tomba_low_input_latency_plugin.c", "src/mods/tomba_audio_sync_plugin.c", "eu/seamless/loader.c", "eu/boot.c", "eu/geometry.c", "src/mods/tomba_hybrid_controller_plugin.c", "src/mods/tomba_skip_fmv_plugin.c", "@BUILD@/regional/eu/widescreen/eu_widescreen.c", "@BUILD@/regional/eu/widescreen/tomba_widescreen_plugin.c", "@BUILD@/regional/eu/widescreen/tomba_widescreen_residency.c", "@BUILD@/regional/eu/widescreen/tomba_widescreen_scripts.c"]
+"guest_implementations" = []
+"native_idle_wait_sites" = []
+"memory_card_manager" = true
+"pgxp" = false
+"include_directories" = ["@BUILD@/regional/eu", "src/mods", "eu/seamless", "@BUILD@/regional/eu/widescreen"]
+"catalog_output" = "@BUILD@/regional/eu/preloaded"
+"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency"]
+"catalog_roots" = ["eu/mods/preloaded", "eu/seamless/mods", "eu/release/mods"]
+"definitions" = ["TOMBA_SEAMLESS_CATALOG_HEADER=\"@BUILD@/regional/eu/eu_catalog.inc\"", "TOMBA_SEAMLESS_PACK_FORMAT=\"sces01330-rev1-five-languages-gam-v1\""]
+
+["build"."source_definitions"]
+
+[["build"."generators"]]
+"script" = "eu/boot_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/eu/eu_boot_profile.inc"]
+"outputs" = ["@BUILD@/regional/eu/eu_boot_profile.inc"]
+"inputs" = []
+"input_globs" = ["disc/**/*.EXE", "disc/SCES_013.30", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "eu/geometry_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/eu"]
+"outputs" = ["@BUILD@/regional/eu/eu_geometry_profile.inc", "@BUILD@/regional/eu/geometry-contract.json"]
+"inputs" = []
+"input_globs" = ["disc/**/*.EXE", "disc/SCES_013.30", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "eu/widescreen_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/eu/widescreen"]
+"outputs" = ["@BUILD@/regional/eu/widescreen/eu_widescreen.c", "@BUILD@/regional/eu/widescreen/eu_widescreen.h", "@BUILD@/regional/eu/widescreen/profiles.json", "@BUILD@/regional/eu/widescreen/tomba_widescreen_plugin.c", "@BUILD@/regional/eu/widescreen/tomba_widescreen_residency.c", "@BUILD@/regional/eu/widescreen/tomba_widescreen_scripts.c"]
+"inputs" = []
+"input_globs" = ["disc/**/*.EXE", "disc/SCES_013.30", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "eu/seamless_catalog.py"
+"arguments" = ["--variant", "eu1", "--output", "@BUILD@/regional/eu"]
+"outputs" = ["@BUILD@/regional/eu/catalog-report.json", "@BUILD@/regional/eu/eu_catalog.inc"]
+"inputs" = ["disc/Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).bin"]
+"input_globs" = ["disc/**/*.EXE", "disc/SCES_013.30", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "eu/aot_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/eu/aot-profile.json"]
+"outputs" = ["@BUILD@/regional/eu/aot-profile.json"]
+"inputs" = ["disc/Tombi! (Europe) (En,Fr,De,It,Nl) (Rev 1).bin"]
+"input_globs" = ["eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*.*", "tools/*.py"]
