@@ -53,7 +53,9 @@ def stage_mods(destination=None):
         raise ValueError('Regional catalog output must stay in the build tree')
     target.mkdir(parents=True, exist_ok=True)
     marker = target / '.psx-regional-catalog'
-    if any(target.iterdir()) and not marker.is_file():
+    # The shared title entry precreates parents of declared generator outputs.
+    # Empty directory scaffolding is safe; existing content still needs our marker.
+    if any(p.is_file() or p.is_symlink() for p in target.rglob('*')) and not marker.is_file():
         raise ValueError('Regional catalog output is not owned by this generator')
     expected = set()
     original = ROOT / 'eu2/mods'
