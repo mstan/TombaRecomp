@@ -4,6 +4,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"eu2"),str(ROOT/"eu"),str(ROOT/"tools"),str(ROOT/"psxrecomp/tools")]
 import aot_overlay_pipeline as pipeline
+from aot_scope import declare_exclusions
 BASE=0x800E9AF8
 
 def main():
@@ -37,6 +38,9 @@ def main():
       contract=contracts[name];assert hashlib.sha256(disc.read(name)).hexdigest()==contract['sha256']
       spec['excluded_ranges']=contract['excluded_ranges']
      profile['images'].append(spec)
-    profile['expected_records']=len(names);args.output.write_text(json.dumps(profile,indent=2)+'\n')
+    profile['expected_records']=len(names)
+    declare_exclusions(profile, disc,
+        'Outside the declared Japan native-cache image set; original behavior is retained.')
+    args.output.write_text(json.dumps(profile,indent=2)+'\n')
 
 if __name__=="__main__":main()

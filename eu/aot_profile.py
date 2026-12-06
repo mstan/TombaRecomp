@@ -5,6 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/"eu2"),str(ROOT/"eu"),str(ROOT/"tools"),str(ROOT/"psxrecomp/tools")]
 import aot_overlay_pipeline as pipeline
 from probe_eu_title_layouts import find_tables
+from aot_scope import declare_exclusions
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -61,6 +62,8 @@ def main():
             profile['images'].append(dict(method='fixed_address_files',files=[name],
                 load_addr=hex(base),allow_missing=True))
     profile['expected_records']=len(profile['images'])
+    declare_exclusions(profile, disc,
+        'Outside the declared EU1 language/opening native-cache scope; original behavior is retained.')
     profile_path=args.output;profile_path.write_text(json.dumps(profile,indent=2)+'\n')
     # Every recipe is recovered from declared original sources using the
     # framework's supported missing-image discovery and original-byte audit.

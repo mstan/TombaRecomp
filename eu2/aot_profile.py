@@ -6,6 +6,7 @@ sys.path[:0]=[str(ROOT/"eu2"),str(ROOT/"eu"),str(ROOT/"tools"),str(ROOT/"psxreco
 import aot_overlay_pipeline as pipeline
 from probe_eu_title_layouts import find_tables
 from revisions import PROFILES,active
+from aot_scope import declare_exclusions
 LANGUAGES={"en":0,"es":5,"pt":6,"sv":7,"da":8}
 
 def main():
@@ -68,6 +69,8 @@ def main():
                                            load_addr=hex(link_base),allow_missing=True))
         print(language, 'MAIN', i, 'entry', hex(entry), 'overlay base', hex(link_base), flush=True)
     profile['expected_records'] = len(profile['images'])
+    declare_exclusions(profile, disc,
+        'Outside the declared EU2 language/opening native-cache scope, including the existing Portuguese game-over fallback; original behavior is retained.')
     args.output.write_text(json.dumps(profile,indent=2))
 
 if __name__=="__main__":main()
