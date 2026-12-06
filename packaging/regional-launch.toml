@@ -12,8 +12,8 @@
 
 [["profile"]]
 "id" = "SCES-01331"
-"size" = 492306528
-"sha256" = "2eba3dfdd25f5d270d47f5fe408391971aa25ee09c6aac9874bba4e3bf6f32cc"
+"size" = 492370032
+"sha256" = "48a55fabd29e185dfc7d2afa94490d6092694cbed75ec8511f363b19076c5c2e"
 "backend" = "backends/SCES-01331/TombiRecompEU2.exe"
 
 [["profile"]]

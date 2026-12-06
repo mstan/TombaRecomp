@@ -41,7 +41,7 @@
 "platforms" = ["windows"]
 
 [["backend"]]
-"config" = "packaging/regions/eu2.toml"
+"config" = "packaging/regions/eu2-rev1.toml"
 "destination" = "backends/SCES-01331"
 "platforms" = ["windows"]
 
