@@ -55,7 +55,7 @@ SOURCES = {
     'tomba_widescreen_sprites.h':'caced2ac90e596beaa2cb852125f2ca41b6cffa0915e42ad23da28bbea242585',
 }
 
-def generate():
+def generate(output=None):
     sys.path[:0] = [str(ROOT/'eu'),str(ROOT/'psxrecomp/tools')]
     from aot_overlay_pipeline import Disc
     from disc_identity import main_fingerprints
@@ -107,7 +107,7 @@ def generate():
     if not contract.exists():
         raise RuntimeError('Missing reviewed EU widescreen instruction contract')
     assert json.loads(contract.read_text())==contracts,'EU widescreen instruction contract mismatch'
-    out=ROOT/'build-eu-seamless/generated/widescreen';out.mkdir(parents=True,exist_ok=True)
+    out=(output or ROOT/'build-eu-seamless/generated/widescreen').resolve();out.mkdir(parents=True,exist_ok=True)
     header='''/* Generated PAL adapter; project source only. */
 #pragma once
 #include <stdint.h>
@@ -167,4 +167,6 @@ uint32_t eu_ws_address(uint32_t);
     (out/'profiles.json').write_text(json.dumps([{hex(k):hex(v) for k,v in r.items()} for r in rows],indent=2)+'\n')
     print('PASS: checked widescreen HUD/camera/cull/residency/script bindings in five original MAIN images',flush=True)
 
-if __name__=='__main__':generate()
+if __name__=='__main__':
+ import argparse
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path);generate(p.parse_args().output)

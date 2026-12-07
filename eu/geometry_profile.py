@@ -21,7 +21,7 @@ def fnv(data):
     for b in data: result = ((result ^ b) * 16777619) & 0xffffffff
     return result
 
-def generate(references=False):
+def generate(references=False, output=None):
     bodies=[]
     for i in range(5):
         exe=(ROOT/f'disc/EXE/MAIN{i}.EXE').read_bytes()
@@ -30,7 +30,7 @@ def generate(references=False):
         for pc,size,sha in ROUTINES:
             raw=body[pc-0x80010000:pc-0x80010000+size]
             assert hashlib.sha256(raw).hexdigest()==sha,(i,hex(pc))
-    out=ROOT/'build-eu-seamless/generated';out.mkdir(parents=True,exist_ok=True)
+    out=(output or ROOT/'build-eu-seamless/generated').resolve();out.mkdir(parents=True,exist_ok=True)
     rows=[]
     for pc,size,sha in ROUTINES:
         raw=bodies[0][pc-0x80010000:pc-0x80010000+size]
@@ -81,5 +81,5 @@ def generate(references=False):
 
 if __name__=='__main__':
     import argparse
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--references',action='store_true')
-    generate(ap.parse_args().references)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--references',action='store_true');ap.add_argument('--output',type=Path)
+    args=ap.parse_args();generate(args.references,args.output)

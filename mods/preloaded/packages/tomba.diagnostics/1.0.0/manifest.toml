@@ -11,6 +11,15 @@ save_compatibility = "shared"
 [[target]]
 game_id = "SCUS-94236"
 
+[[target]]
+game_id = "SCES-01330"
+
+[[target]]
+game_id = "SCES-01331"
+
+[[target]]
+game_id = "SLPS-01144"
+
 [[feature]]
 id = "recording"
 name = "Input Recording"

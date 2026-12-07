@@ -1,0 +1,75 @@
+["game"]
+"name" = "Tombi! (Europe, SCES-01331 Rev 1)"
+"id" = "SCES-01331"
+"players" = 1
+"exe" = "disc/eu2/SCES_013.31"
+"disc" = "disc/eu2/disc.cue"
+"load_address" = "0x80010000"
+"entry_pc" = "0x8001E1F8"
+"text_size" = "0x0009E800"
+"stack_base" = "0x801FFFF0"
+
+["prepare_disc"]
+"out_dir" = "disc/eu2"
+"bin_name" = "disc.bin"
+"cue_name" = "disc.cue"
+"boot_exe" = "SCES_013.31"
+"known_sizes" = [492370032]
+"known_md5" = ["2456298c5fc4c7686e739f02ee165363"]
+"known_sha1" = ["ec50074b6fd98f611bae11e3de68d6e76ffdd6d4"]
+"extra_files" = ["EXE/MAIN0.EXE", "EXE/MAIN5.EXE", "EXE/MAIN6.EXE", "EXE/MAIN7.EXE", "EXE/MAIN8.EXE"]
+
+["recompiler"]
+"main_codegen_config" = "game_eu2_rev1_boot.toml"
+"mod_instruction_sites" = ["0x800263B4"]
+"bios_config" = "psxrecomp/bios/SCPH1001.toml"
+"seeds" = "eu2/seeds/boot.txt"
+"out_dir" = "build/generated/eu2_rev1/boot"
+"strict" = true
+"mod_function_entry_funcs" = ["0x800171B8", "0x80017238", "0x8001BE1C", "0x8002235C", "0x80022630", "0x80022838", "0x8004C1EC", "0x80050414", "0x8005042C", "0x8005E61C", "0x8005E634", "0x80063C34", "0x80063C4C"]
+
+["runtime"]
+"window_title" = "Tombi! (Europe, SCES-01331 Rev 1)"
+"memcard_dir" = "saves/SCES-01331"
+"overlay_cache" = true
+
+["video"]
+"renderer" = "opengl"
+"vsync" = "off"
+"fullscreen" = 0
+"low_latency_input" = true
+"render_thread" = false
+"present_thread" = false
+"frame_generation" = false
+"frame_interpolation" = false
+"internal_resolution" = "1080p"
+"pgxp_mod_only" = true
+"offer_vulkan" = false
+"offer_render_pipeline" = false
+"offer_frame_interpolation" = false
+"aspect_ratio" = "4:3"
+"auto_skip_fmv" = false
+"offer_skip_fmv" = false
+
+["controller"]
+"default_mode" = "digital"
+
+["widescreen"]
+"offer" = false
+"adaptive_view" = true
+"native_wide" = true
+"sprite_tag_funcs" = ["0x8005E61C", "0x8005E634"]
+"sprite_anchor_addr" = "0x1F800070"
+
+["widescreen"."cull"]
+"guard_pixels" = 32
+"activation_guard_pixels" = 32
+"bias_sites" = ["0x800202E8", "0x80020404", "0x80020458", "0x800204D8"]
+"range_sites" = ["0x800202F0", "0x8002040C", "0x80020460", "0x800204E0"]
+"a1_sites" = ["0x800200A4", "0x800201D8", "0x8002056C"]
+"auto_screen_x" = true
+"screen_h_imms" = ["0x100", "0x101", "0xE0", "0xF1"]
+"auto_backdrop" = true
+
+["launcher"]
+"quick_controls" = false

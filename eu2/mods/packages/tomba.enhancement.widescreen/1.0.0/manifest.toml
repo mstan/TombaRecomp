@@ -30,7 +30,7 @@ default = "Fit"
 
 [[option.choice]]
 value = "Fit"
-label = "Fit to Window"
+label = "Fit to screen"
 
 [[option.choice]]
 value = "16:9"

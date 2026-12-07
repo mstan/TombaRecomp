@@ -17,7 +17,7 @@ from revisions import source, PROFILES, active
 LANGUAGES={'en':0,'es':5,'pt':6,'sv':7,'da':8}
 
 
-def generate():
+def generate(output=None):
     loader=(ROOT/'eu/seamless/loader.c').read_text()
     reviewed=json.loads((source('seamless-contract.json')).read_text())
     if hashlib.sha256(loader.encode()).hexdigest()!=reviewed['loader_source_sha256'] or \
@@ -29,7 +29,7 @@ def generate():
         0x8004f13c,0x8004f174,0x8003bb5c,0x8003bb74,0x800772ec,0x800772f4,
         0x8004f648,0x8006c0c4,0x8004f1c0,0x8004f008,0x8004f118,0x8004f254,0x8004f274,
         0x800199e0,0x800199e4,0x8003bafc}
-    out=ROOT/'build-eu2-seamless/generated'
+    out=(output or ROOT/'build-eu2-seamless/generated').resolve()
     out.mkdir(parents=True,exist_ok=True)
     identity_address,states=profiles(ROOT,disc_dir='disc/eu2',languages=LANGUAGES)
     disc=Disc(ROOT/'disc/eu2/disc.cue')
@@ -138,4 +138,6 @@ def generate():
     return entries
 
 
-if __name__=='__main__':generate()
+if __name__=='__main__':
+ import argparse
+ p=argparse.ArgumentParser();p.add_argument('--output',type=Path);generate(p.parse_args().output)

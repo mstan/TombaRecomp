@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT/'eu2'))
 LANGUAGES={'en':0,'es':5,'pt':6,'sv':7,'da':8}
 from revisions import source as revision_source, active
 
-def generate(references=False):
+def generate(references=False, output=None):
     evidence=json.loads((revision_source('geometry-evidence.json') if active()=='rev1' else ROOT/'docs/regional/eu2-geometry-evidence.json').read_text())
     rows=[];first=None
     for lang,index in LANGUAGES.items():
@@ -21,7 +21,7 @@ def generate(references=False):
             current.append((pc,r['size'],h))
         if first is None:first=body;rows=current
         if current!=rows:raise ValueError('Language-specific geometry requires a separate reviewed adapter')
-    out=ROOT/'build-eu2-seamless/generated';out.mkdir(parents=True,exist_ok=True)
+    out=(output or ROOT/'build-eu2-seamless/generated').resolve();out.mkdir(parents=True,exist_ok=True)
     (out/'eu_geometry_profile.inc').write_text('static const struct { uint32_t pc,size,hash; } eu_geometry_profile[] = {\n'+',\n'.join('{%su,%su,%su}'%tuple(hex(v) for v in r) for r in rows)+'\n};\n')
     adapter=(ROOT/'eu/geometry.c').read_text()
     for pc in (0x800223F8,0x800226CC,0x800228D4,0x8002243C,0x80022918):adapter=adapter.replace(f'0x{pc:08X}u',f'0x{pc-(0 if active()=="rev1" else 0x4c):08X}u')
@@ -51,4 +51,4 @@ def generate(references=False):
     print('PASS: complete geometry/store-PC bindings for five EU2 MAINs',flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--references',action='store_true');generate(p.parse_args().references)
+    p=argparse.ArgumentParser();p.add_argument('--references',action='store_true');p.add_argument('--output',type=Path);a=p.parse_args();generate(a.references,a.output)

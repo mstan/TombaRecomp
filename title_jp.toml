@@ -1,0 +1,64 @@
+"inherits" = "title.toml"
+
+["title"]
+"target" = "tomba-jp"
+"executable" = "TombaRecompJP"
+"window_title" = "Ore! Tomba"
+"game_config" = "game_jp.toml"
+"version_file" = "VERSION"
+"cover" = "jp/launcher_assets/img/boxart.tga"
+"diagnostics_id" = "tomba.diagnostics"
+"widescreen_mod" = "tomba.enhancement.widescreen"
+"variants" = []
+"runtime_config_override" = "TOMBA_REGION_PLAYER_CONFIG"
+
+["build"]
+"hook_globs" = []
+"hook_sources" = ["src/mods/tomba_dispatch.c", "src/mods/tomba_seamless_prepare.cpp", "src/mods/tomba_low_input_latency_plugin.c", "src/mods/tomba_audio_sync_plugin.c", "@BUILD@/regional/jp/jp_loader.c", "src/mods/tomba_skip_fmv_plugin.c", "@BUILD@/regional/jp/adapter/eu_widescreen.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_plugin.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_residency.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_scripts.c"]
+"guest_implementations" = []
+"native_idle_wait_sites" = []
+"memory_card_manager" = true
+"pgxp" = true
+"excluded_builtin_mods" = ["psx.enhancement.8mb-ram"]
+"include_directories" = ["@BUILD@/regional/jp", "src/mods", "eu/seamless", "@BUILD@/regional/jp/adapter"]
+"catalog_output" = "@BUILD@/regional/jp/preloaded"
+"catalog_packages" = ["mods/preloaded/packages/psx.audio.low-latency", "mods/preloaded/packages/tomba.diagnostics"]
+"catalog_roots" = ["jp/mods"]
+"definitions" = ["TOMBA_SEAMLESS_CATALOG_HEADER=\"@BUILD@/regional/jp/eu_catalog.inc\"", "TOMBA_SEAMLESS_PACK_FORMAT=\"slps01144-gam-v1\""]
+
+["build"."source_definitions"]
+
+[["build"."generators"]]
+"script" = "jp/seamless_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/jp"]
+"outputs" = ["@BUILD@/regional/jp/eu_profiles.h", "@BUILD@/regional/jp/jp_loader.c", "@BUILD@/regional/jp/jp_loader_tests.c", "@BUILD@/regional/jp/loader-contract.json"]
+"inputs" = []
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "jp/fmv_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/jp"]
+"outputs" = ["@BUILD@/regional/jp/fmv-contract.json"]
+"inputs" = []
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "jp/widescreen_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/jp"]
+"outputs" = ["@BUILD@/regional/jp/adapter/eu_widescreen.c", "@BUILD@/regional/jp/adapter/eu_widescreen.h", "@BUILD@/regional/jp/adapter/tomba_widescreen_plugin.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_residency.c", "@BUILD@/regional/jp/adapter/tomba_widescreen_scripts.c"]
+"inputs" = []
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "eu/seamless_catalog.py"
+"arguments" = ["--variant", "jp", "--output", "@BUILD@/regional/jp"]
+"outputs" = ["@BUILD@/regional/jp/catalog-report.json", "@BUILD@/regional/jp/eu_catalog.inc"]
+"inputs" = ["disc/jp/disc.bin"]
+"input_globs" = ["disc/jp/**/*.EXE", "disc/jp/SLPS_011.44", "eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*", "src/mods/tomba_widescreen*.*", "tools/*.py"]
+
+[["build"."generators"]]
+"script" = "jp/aot_profile.py"
+"arguments" = ["--output", "@BUILD@/regional/jp/aot-profile.json", "--all-areas"]
+"outputs" = ["@BUILD@/regional/jp/aot-profile.json"]
+"inputs" = ["disc/jp/disc.bin"]
+"input_globs" = ["eu/*.c", "eu/*.json", "eu/*.py", "eu/seamless/*.*", "eu2/*.json", "eu2/*.py", "eu2/rev1/*.json", "jp/*.json", "jp/*.py", "src/hle/tomba_geometry_hle.c", "src/mods/tomba_widescreen*.*", "tools/*.py"]
