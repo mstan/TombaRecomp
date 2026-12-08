@@ -1,5 +1,10 @@
 # Tomba! (USA) release notes
 
+## 1.0.0
+
+The first stable release retains the gameplay and presentation features from
+0.25.0-alpha, including the existing saves, settings and optional mods.
+
 ## 0.25.0-alpha - optional gameplay and presentation mods
 
 Adds Quick Sort Inventory on SELECT, an In-Game Timer that freezes at the final

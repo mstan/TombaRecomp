@@ -81,9 +81,10 @@ Shared developer entry: `python psxrecomp/tools/package_title_release.py package
 
 ## Status
 
-The game is playable from BIOS boot through gameplay. Current prerelease:
-**v0.25.0-alpha**, for the USA disc on Windows and Linux. Historical releases and
-regional source targets remain available.
+The game is playable from BIOS boot through gameplay. Current stable release:
+**v1.0.0**, for the USA disc. Windows is the primary release; the experimental
+Linux build is delivered when verified. Historical releases and regional source
+targets remain available.
 
 | Area | State |
 |---|---|
