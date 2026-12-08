@@ -28,11 +28,12 @@ SCES-01330 mod. It checks the selector's original code before every write and
 does nothing after the selector. `eu2/boot_profile.py` verifies the executable at build time; the mod
 is omitted for the Rev 1 disc, whose selector binding is not verified.
 
-## Not integrated
+## Regional availability
 
-- RetroAchievements: held until RetroAchievements approves a recompiled client.
-- The Windows-only multi-region entry program (`launcher_entry/`): a
-  multi-region chooser belongs in the shared launcher on every platform.
-- Ore! Tomba (Japan, SLPS-01144): kept on its own branch until it reaches
-  feature parity with the USA and European builds.
+- RetroAchievements: optional Casual-mode support on Windows through the
+  shared engine and Mods page. See the engine's `docs/RETROACHIEVEMENTS.md`.
+- Region selection uses the shared compiled-player launcher. The historical
+  Windows-only entry program (`launcher_entry/`) is not part of the title.
+- Ore! Tomba (Japan, SLPS-01144) is integrated. Its regional feature catalog
+  retains the supported Japanese bindings rather than offering western-only mods.
 - USA default changes (1080p, VSync off, SPU HQ on): the USA build is unchanged.
