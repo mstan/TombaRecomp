@@ -7,8 +7,8 @@
       "auto_play": false,
       "steps": [
         "Open Mods, enable RetroAchievements, and sign in with your account.",
-        "Check the displayed account and game progress, then choose Play.",
-        "Sign out only when you want to end this account check."
+        "Choose Play, then use Resume in this panel. Press Shift+F6 to view achievement progress.",
+        "Check the account and progress shown. Sign out through Mods only when you want to end this account check."
       ],
       "expected": [
         "The correct account and Tomba! achievement set appear.",
@@ -22,7 +22,7 @@
       "state_slot": 0,
       "steps": [
         "Sign in through Mods before choosing Play.",
-        "Resume the prepared scene and complete the selected unearned achievement normally.",
+        "Choose an unearned early-game achievement in the Shift+F6 overview. Resume the original opening save and complete it normally.",
         "Check the notification and your official Casual progress. If it was already unlocked, record that fact rather than resetting your account."
       ],
       "expected": [
