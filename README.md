@@ -17,8 +17,9 @@ The European target lives in `eu/` and supports the En/Fr/De/It/Nl Rev 1 disc.
 See [US/EU build integration](docs/EU_INTEGRATION.md) for supported disc inputs,
 the common build entry point, and scoped validation results.
 
-Download the matching Windows ZIP from
-[Releases](https://github.com/mstan/TombaRecomp/releases/latest):
+The current prerelease provides USA Windows and Linux packages. Download from
+[Releases](https://github.com/mstan/TombaRecomp/releases). Older regional Windows
+packages remain available for their matching discs:
 
 | ZIP label | Disc | Game languages |
 | --- | --- | --- |
@@ -80,8 +81,9 @@ Shared developer entry: `python psxrecomp/tools/package_title_release.py package
 
 ## Status
 
-The game is playable from BIOS boot through gameplay. Latest release:
-**v0.23.0-alpha**, with separate USA, SCES-01330 Rev 1, SCES-01331 Rev 1 and Japan (SLPS-01144) Windows builds.
+The game is playable from BIOS boot through gameplay. Current prerelease:
+**v0.25.0-alpha**, for the USA disc on Windows and Linux. Historical releases and
+regional source targets remain available.
 
 | Area | State |
 |---|---|
@@ -93,7 +95,7 @@ The game is playable from BIOS boot through gameplay. Latest release:
 | Memory-card save & load | Works (standard `.mcd`, emulator-compatible) |
 | Gameplay | Playable; report problems through [GitHub issues](https://github.com/mstan/TombaRecomp/issues) |
 | Renderers | Software **and** OpenGL (GPU); OpenGL is the default |
-| Adaptive widescreen | Experimental, opt-in (fit to window through 34:9) |
+| Adaptive widescreen | Enabled for fresh profiles with Fit to screen; saved choices retained |
 | Controller | Analog / D-Pad modes; optional Hybrid Controller mod |
 
 The USA native cache covers its 25 configured area/support images. Europe
@@ -105,6 +107,14 @@ follow-ups. See the release page for the evidence attached to each version.
 
 ## Features
 
+- **USA convenience mods.** Quick inventory sorting with SELECT, an in-game
+  speedrun timer, one combined dwarf departure scene and quick Charity Wings
+  access. Each is optional and enabled for fresh settings; the timer requires
+  OpenGL. See [controls and limits](docs/GAMEPLAY_MODS.md).
+- **Optional frame interpolation.** Adds geometry-based in-between images for
+  displays above 60 Hz while preserving the game's original speed. Currently
+  USA/OpenGL/4:3 only and off by default. See [requirements and limits](docs/FRAME_INTERPOLATION.md).
+  These five mods were contributed by [RaikouSRL](https://github.com/RaikouSRL).
 - **Native geometry batches.** The release replaces three costly polygon
   loops while preserving the widescreen renderer's full widescreen scene.
   Developers can build the maintained reference with
@@ -296,10 +306,10 @@ default. Its optional BIOS row can select a verified retail dump:
 ```
 
 Build, stage and verify the redistributable Windows player with the shared
-release command (including original-disc AOT audit and selective runtime PGO):
+release command (including original-disc AOT compilation and audit):
 
 ```powershell
-psxrecomp/tools/package_title_release.ps1 --channel public --platform windows --jobs 1
+psxrecomp/tools/package_title_release.ps1 --config packaging/regions/us.toml --channel public --platform windows
 ```
 
 Use `--platform linux` for the experimental Linux AppImage or `--platform all`

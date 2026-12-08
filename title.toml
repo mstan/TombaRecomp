@@ -8,6 +8,7 @@
 ["build"]
 "netplay" = false
 "hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
+"c11_atomic_sources" = ["src/mods/tomba_frame_interp_plugin.c", "src/mods/tomba_igt_plugin.c"]
 "native_idle_wait_sites" = ["0x80067DA0", "0x80067DEC", "0x80016588"]
 "excluded_builtin_mods" = ["psx.enhancement.hd-textures", "psx.enhancement.8mb-ram"]
 "memory_card_manager" = true

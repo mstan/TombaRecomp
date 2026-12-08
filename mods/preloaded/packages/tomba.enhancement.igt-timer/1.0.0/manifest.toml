@@ -1,0 +1,44 @@
+format_version = 5
+id = "tomba.enhancement.igt-timer"
+version = "1.0.0"
+name = "In-Game Timer"
+author = "RaikouSRL"
+description = "Shows the game's own play time with seconds (H:MM:SS) beside or above the picture."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94236"
+disc_sha256 = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
+
+[[feature]]
+id = "igt-timer"
+name = "In-Game Timer"
+description = "Shows the play time the game itself counts (the time on your save files) with seconds. It starts at 0:00:00 on a new game, carries on from a loaded save, and pauses in menus, loading and movies exactly as the game's own clock does. It stops on the frame the CLEAR! and its 50000 AP appear after you catch the final evil pig (the any% end) and shows that final time through the ending. OpenGL renderer only."
+group = "Display"
+default_enabled = true
+
+[[option]]
+feature = "igt-timer"
+id = "position"
+label = "Position"
+description = "Where the timer is drawn. The side bars need a window wider than 4:3; without room there (for example with the Widescreen mod) the timer moves to the top of the picture."
+group = "Display"
+type = "choice"
+default = "Left"
+
+[[option.choice]]
+value = "Left"
+label = "Left bar"
+
+[[option.choice]]
+value = "Right"
+label = "Right bar"
+
+[[option.choice]]
+value = "Top"
+label = "Top of the picture"
+
+[[plugin]]
+feature = "igt-timer"
+id = "tomba.igt-timer"

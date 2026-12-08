@@ -1,0 +1,139 @@
+{
+  "title": "Tomba! contribution review",
+  "scenarios": [
+    {
+      "id": "quick-sort",
+      "name": "Quick Sort Inventory",
+      "state_slot": 1,
+      "steps": [
+        "Open the Triangle item menu and press SELECT.",
+        "Press SELECT again to cycle the sort orders.",
+        "Use and cancel an item normally, then return to the game."
+      ],
+      "expected": [
+        "The populated inventory sorts without moving to the Sort entry.",
+        "Items and quantities are retained, and ordinary inventory controls still work."
+      ]
+    },
+    {
+      "id": "timer-play",
+      "name": "In-Game Timer: normal play and placement",
+      "state_slot": 2,
+      "steps": [
+        "Resume gameplay and watch the seconds advance.",
+        "Open and close an in-game menu.",
+        "Check that the timer remains readable with the prepared window and aspect."
+      ],
+      "expected": [
+        "The timer follows the game's saved play-time counter and pauses with that counter.",
+        "It stays readable at the top when the side bars have too little room."
+      ]
+    },
+    {
+      "id": "timer-finish",
+      "name": "In-Game Timer: Any% finish",
+      "state_slot": 3,
+      "steps": [
+        "Resume the prepared final-clear sequence.",
+        "Watch the timer as CLEAR! and 50000 AP appear.",
+        "Allow the ending sequence to continue."
+      ],
+      "expected": [
+        "The timer stops when the final clear and reward appear, then keeps that result visible.",
+        "Combat was bypassed for this setup; this case checks the timer's finish behavior."
+      ]
+    },
+    {
+      "id": "dwarves",
+      "name": "Dwarves Leave Together",
+      "state_slot": 4,
+      "steps": [
+        "Resume the prepared Dwarf Village scene.",
+        "Advance the first dwarf's thank-you message.",
+        "Watch all seven leave, then check that control returns normally."
+      ],
+      "expected": [
+        "Only one dwarf thanks Tomba; all seven leave together without getting stuck.",
+        "The scene reaches its usual conclusion and grants its normal progress and rewards."
+      ]
+    },
+    {
+      "id": "wings-charity",
+      "name": "Quick Wings: Charity Wings",
+      "state_slot": 5,
+      "steps": [
+        "Press SELECT and choose Wing.",
+        "Choose a visited region, hold Up/Down to scroll, then cancel once.",
+        "Reopen Wing and choose a visited destination."
+      ],
+      "expected": [
+        "A destination list opens over the paused scene and supports scrolling and cancel.",
+        "Charity Wings perform the chosen flight and the ordinary Triangle inventory remains available."
+      ]
+    },
+    {
+      "id": "wings-baron",
+      "name": "Quick Wings: Baron fallback",
+      "state_slot": 6,
+      "steps": [
+        "This setup has Baron and no Charity Wings.",
+        "Press SELECT, choose Wing, and select a visited destination."
+      ],
+      "expected": [
+        "The list identifies Baron and the selected flight works without Charity Wings."
+      ]
+    },
+    {
+      "id": "wings-missing",
+      "name": "Quick Wings: neither item owned",
+      "state_slot": 7,
+      "steps": [
+        "This setup has neither Charity Wings nor Baron.",
+        "Press SELECT and choose Wing, then close the menu."
+      ],
+      "expected": [
+        "No destination list or flight starts, no item is consumed, and controls remain usable."
+      ]
+    },
+    {
+      "id": "wings-restricted",
+      "name": "Quick Wings: restricted location",
+      "state_slot": 8,
+      "steps": [
+        "This setup owns a flight item in a location where the original game forbids its use.",
+        "Open the SELECT menu and choose Wing, then cancel."
+      ],
+      "expected": [
+        "The original location restriction is respected; no flight or item consumption occurs."
+      ]
+    },
+    {
+      "id": "interpolation-opening",
+      "name": "Frame Interpolation: opening grassland",
+      "state_slot": 9,
+      "steps": [
+        "Use the prepared OpenGL/4:3 setup on a display above 60 Hz.",
+        "Resume, run and jump in both directions, and open the pause menu.",
+        "Watch the character, background edges and HUD in motion."
+      ],
+      "expected": [
+        "Gameplay motion is smoother while game speed and controls remain normal.",
+        "HUD and menus remain stable. Any visible geometry or alternating-frame defect should be recorded."
+      ]
+    },
+    {
+      "id": "interpolation-topdown",
+      "name": "Frame Interpolation: top-down village",
+      "state_slot": 10,
+      "steps": [
+        "Resume the prepared top-down Baccus Village scene.",
+        "Walk vertically and horizontally far enough to scroll the map.",
+        "Watch the player, scenery and tile boundaries together."
+      ],
+      "expected": [
+        "The player and map move together without jumps or exposed tile seams.",
+        "Area-specific or animation limitations can be noted individually."
+      ]
+    }
+  ]
+}
