@@ -7,11 +7,12 @@
  * redrawn at blend f between the displayed frame and that newer frame
  * (tomba_frame_interp_core.h). No guest code runs and no guest state changes.
  *
- * Why the pair exists without added latency: Tomba builds the OT for frame
+ * Why a completed pair is available: Tomba builds the OT for frame
  * j during logic, issues DrawOTag(j) at the next FlipFrame and only shows it
  * one flip later. When the native image j is presented, frame j+1 has already
- * been captured at its FlipFrame. The blend therefore moves toward an image
- * the player will see 16.7 ms later; nothing is predicted.
+ * been captured at its FlipFrame. The blend therefore moves toward the next
+ * original image; nothing is predicted. Presentation scheduling and its
+ * native-frame hold remain the shared engine's responsibility.
  *
  * Addresses (USA, from the Tombi-Decomp matching decompilation, MIT):
  *   FlipFrame 0x80016940; OT_FRAMEBUFFER 0x8009CA10 (stride 0xD10:
