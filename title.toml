@@ -6,6 +6,7 @@
 "widescreen_mod" = "tomba.enhancement.widescreen"
 
 ["build"]
+"release_tcp_debug" = true
 "netplay" = false
 "hook_globs" = ["src/mods/*.c", "src/mods/*.cpp"]
 "c11_atomic_sources" = ["src/mods/tomba_frame_interp_plugin.c", "src/mods/tomba_igt_plugin.c"]
