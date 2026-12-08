@@ -3,5 +3,8 @@ Tomba! (USA) - @VERSION@ - Windows x64
 Run TombaRecomp.exe, choose your original SCUS-94236 disc, then press Play.
 The original disc remains unchanged. Keep the entire extracted folder.
 OpenBIOS is included; no compiler or system Python is needed to play.
-Each regional player keeps its own memory cards in saves/.
-Read README.md (README.txt for SCES-01331) for the supported disc revision.
+This package supports the USA disc only. Your memory cards are kept in saves/.
+Quick Sort, In-Game Timer, Dwarves Leave Together and Quick Wings are on for fresh
+settings. Frame Interpolation is optional and starts off. Its supported setup is
+OpenGL with render/present threads on, Widescreen off, and a display above 60 Hz.
+See docs/GAMEPLAY_MODS.md and docs/FRAME_INTERPOLATION.md for the controls.

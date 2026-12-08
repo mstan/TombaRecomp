@@ -13,6 +13,8 @@
 ["build"]
 "regenerate" = true
 "selective_pgo" = false
+"preserve_diagnostic_rings" = true
+"cmake_args" = ["-DPSX_RECOMP_UI=ON", "-DPSX_ENABLE_VULKAN=OFF", "-DPSX_GL_BATCH_IMPL=HLE", "-DTOMBA_GEOMETRY_IMPL=HLE", "-DTOMBA_GEOMETRY_FLAT_TRIANGLE=ON", "-DTOMBA_NATIVE_IDLE_WAIT=ON"]
 
 ["aot"]
 "mode" = "cache"
@@ -24,7 +26,14 @@
 ["payload"]
 "game_options" = true
 "start_here" = "packaging/regions/us-START_HERE.txt"
-"files" = [{"from" = "README.md", "to" = "README.md"}, "LICENSE", "PERMISSIONS.md", {"from" = "docs/HD_TEXTURE_PACKS.md", "to" = "docs/HD_TEXTURE_PACKS.md"}, {"from" = "psxrecomp/docs/DUCKSTATION_TEXTURE_FORMAT.md", "to" = "docs/DUCKSTATION_TEXTURE_FORMAT.md"}, {"from" = "eu/release/licenses/Lato-OFL.txt", "to" = "licenses/Lato-OFL.txt"}, {"from" = "eu/release/licenses/NotoSansSymbols2-OFL.txt", "to" = "licenses/NotoSansSymbols2-OFL.txt"}]
+"files" = [{"from" = "README.md", "to" = "README.md"}, "RELEASE_NOTES.md", "LICENSE", "PERMISSIONS.md", "docs/FRAME_INTERPOLATION.md", "docs/GAMEPLAY_MODS.md", {"from" = "docs/HD_TEXTURE_PACKS.md", "to" = "docs/HD_TEXTURE_PACKS.md"}, {"from" = "psxrecomp/docs/DUCKSTATION_TEXTURE_FORMAT.md", "to" = "docs/DUCKSTATION_TEXTURE_FORMAT.md"}, {"from" = "eu/release/licenses/Lato-OFL.txt", "to" = "licenses/Lato-OFL.txt"}, {"from" = "eu/release/licenses/NotoSansSymbols2-OFL.txt", "to" = "licenses/NotoSansSymbols2-OFL.txt"}]
+
+["linux"]
+"desktop_file" = "packaging/linux/io.github.mstan.TombaRecomp.desktop"
+"icon" = "launcher_assets/img/boxart.tga"
+"payload_dir" = "tombarecomp"
+"env_prefix" = "TOMBA_RECOMP"
+"prune_unreferenced_libs" = true
 
 ["diagnostics"]
 "game_id" = "SCUS-94236"

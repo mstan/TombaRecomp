@@ -1,5 +1,22 @@
 # Tomba! (USA) release notes
 
+## 0.25.0-alpha - optional gameplay and presentation mods
+
+Adds Quick Sort Inventory on SELECT, an In-Game Timer that freezes at the final
+CLEAR!/50000 reward, one combined dwarf departure, and Quick Wings with Charity
+Wings preferred and Baron as its fallback. These four mods start enabled for
+fresh settings. Existing saved choices remain authoritative.
+
+Optional Frame Interpolation adds intermediate presentation frames while keeping
+the original game speed. It starts disabled and requires OpenGL, render/present
+threads, Widescreen off and a display above 60 Hz. The timer also requires
+OpenGL. All five additions target the original USA SCUS-94236 disc.
+
+Thanks to RaikouSRL for these contributions. The package retains compiled native
+overlays, the stable compiled OpenBIOS default and default Fit-to-screen
+widescreen. No compiler is needed on the player's machine. Diagnostic recording
+is retained; the optional TCP server remains off until explicitly enabled.
+
 ## 0.24.5-alpha - shared packaging on Windows and Linux
 
 The shared release workflow clears a stale profiling hook in a portable way,

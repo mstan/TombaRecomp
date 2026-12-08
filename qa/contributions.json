@@ -2,36 +2,6 @@
   "title": "Tomba! contribution review",
   "scenarios": [
     {
-      "id": "ra-account",
-      "name": "RetroAchievements: sign in and account progress",
-      "auto_play": false,
-      "steps": [
-        "Open Mods and enable RetroAchievements. A previously saved sign-in should return automatically; otherwise sign in once.",
-        "After the game is identified, choose View achievements and check that the browser shows this game's official achievement list.",
-        "Choose Play, then use Resume in this panel. Press Shift+F6 to view achievement progress.",
-        "Check the account and progress shown. Sign out through Mods only when you want to end this account check."
-      ],
-      "expected": [
-        "The correct account and Tomba! achievement set appear.",
-        "Only Casual mode is offered. Gameplay remains available without signing in."
-      ]
-    },
-    {
-      "id": "ra-unlock",
-      "name": "RetroAchievements: a normal gameplay unlock",
-      "auto_play": false,
-      "state_slot": 0,
-      "steps": [
-        "Sign in through Mods before choosing Play.",
-        "Choose an unearned early-game achievement in the Shift+F6 overview. Resume the original opening save and complete it normally.",
-        "Check the notification and your official Casual progress. If it was already unlocked, record that fact rather than resetting your account."
-      ],
-      "expected": [
-        "One notification appears for the new unlock and the official account receives it once.",
-        "The notification does not pause gameplay."
-      ]
-    },
-    {
       "id": "quick-sort",
       "name": "Quick Sort Inventory",
       "state_slot": 1,
