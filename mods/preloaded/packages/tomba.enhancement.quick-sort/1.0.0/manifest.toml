@@ -1,0 +1,23 @@
+format_version = 5
+id = "tomba.enhancement.quick-sort"
+version = "1.0.0"
+name = "Quick Sort Inventory"
+author = "RaikouSRL"
+description = "Press SELECT in the item menu to sort your items, the same as choosing Sort."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94236"
+disc_sha256 = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
+
+[[feature]]
+id = "quick-sort"
+name = "Quick Sort Inventory"
+description = "SELECT in the item menu runs the menu's own Sort: it re-sorts after you pick up something new, and otherwise switches to the next of the four sort orders, exactly as the Sort entry does."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "quick-sort"
+id = "tomba.quick-sort"

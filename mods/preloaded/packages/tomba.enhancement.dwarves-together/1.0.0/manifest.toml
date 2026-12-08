@@ -1,0 +1,23 @@
+format_version = 5
+id = "tomba.enhancement.dwarves-together"
+version = "1.0.0"
+name = "Dwarves Leave Together"
+author = "RaikouSRL"
+description = "After the dwarf rescue in the Dwarf Village, one dwarf thanks Tomba and all seven leave together."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94236"
+disc_sha256 = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
+
+[[feature]]
+id = "dwarves-together"
+name = "Dwarves Leave Together"
+description = "After you rescue all seven dwarves, the first one thanks Tomba and then all seven walk off together, instead of each one thanking Tomba and leaving in turn. Event progress and rewards are unchanged. Changes apply when starting the game."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "dwarves-together"
+id = "tomba.dwarves-together"

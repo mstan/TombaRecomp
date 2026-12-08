@@ -1,0 +1,23 @@
+format_version = 5
+id = "tomba.enhancement.quick-wings"
+version = "1.0.0"
+name = "Quick Charity Wings"
+author = "RaikouSRL"
+description = "\"Wing\" in the SELECT pause menu opens the Charity Wings' (or Baron's) destination list over the game."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SCUS-94236"
+disc_sha256 = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
+
+[[feature]]
+id = "quick-wings"
+name = "Quick Charity Wings"
+description = "The SELECT pause menu's Item entry becomes Wing: it opens the Charity Wings' destination list (the Baron's if you have no Charity Wings) over the paused game, without the item screen, with the game's own checks. Without either item, or where they can't be used, Wing does nothing. The Triangle item menu is unchanged."
+group = "Gameplay"
+default_enabled = true
+
+[[plugin]]
+feature = "quick-wings"
+id = "tomba.quick-wings"

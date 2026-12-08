@@ -31,7 +31,40 @@ mod_instruction_sites = ["0x80028EEC"]
 seeds = "seeds/ghidra_funcs.txt"
 out_dir = "build/generated/game"
 strict = true
-mod_function_entry_funcs = ["0x8005E08C", "0x8005A184", "0x800636A4"]
+mod_function_entry_funcs = [
+    "0x8005E08C", "0x8005A184", "0x800636A4",
+    # Frame interpolation producers (src/mods/tomba_frame_interp_plugin.c):
+    # FlipFrame, scene/stage starts, object and model drawers, object frees.
+    "0x80016940", "0x80046264", "0x8004637C", "0x80046CDC", "0x8004AD8C", "0x8004AFAC",
+    "0x8004D0C0", "0x8004CFE0", "0x8004DC34", "0x8004DD14", "0x8004FB54", "0x8004E3EC",
+    "0x8004DB3C", "0x80045D0C", "0x80045EFC", "0x80046428", "0x80046EC0", "0x800487A4",
+    "0x80048BF0", "0x80049134", "0x80049994", "0x8004AA70", "0x8004A6A0", "0x8004A300",
+    "0x80047FC8", "0x8004B450", "0x8004CC84", "0x8004DFA0", "0x8004BAF0", "0x8004BDE4",
+    "0x8004C1E4", "0x8004D1A0", "0x8004D2A8", "0x8004D448", "0x8004D5F0", "0x8004D7E0",
+    "0x8004D91C", "0x8004DA28", "0x80026694", "0x80026E48", "0x80027600", "0x800186E0",
+    "0x8001872C", "0x8001887C", "0x800188D0", "0x80018828", "0x80018954",
+    "0x8004F5A4", "0x8004E244",
+    # topdownDrawObjectSprite and topdownDrawRotatedSprite (player), INFO2
+    # overlay: top-down maps only; the plugin checks the area, other overlays
+    # load at these addresses elsewhere.
+    "0x800EB490", "0x800EAA5C",
+    # Quick sort (src/mods/tomba_quick_sort_plugin.c): subScreenItemListStep
+    # in the DSPSUB3 item menu; the plugin checks the overlay's code, other
+    # overlays load at this address too.
+    "0x800EBAD4",
+    # In-game timer (src/mods/tomba_igt_plugin.c): gameStateDispatcher, where
+    # the running task is the main task (gameplay vs title / ending).
+    "0x8001A954",
+    # In-game timer font: drawHudAP (its a0 is the HUD object with the AP digits).
+    "0x8004E714",
+    # In-game timer stop: updateEventCube, the CLEAR!'s reward digits
+    # (the plugin checks AREA14 section 7 and a completed event's digit).
+    "0x80031B18",
+    # Quick Charity Wings (src/mods/tomba_quick_wings_plugin.c):
+    # updatePauseMenu (Wing's destination list and its input); drawPauseMenu
+    # (0x8004F5A4, above) draws the list and the "Wing" label.
+    "0x8001D6C0",
+]
 
 [runtime]
 window_title = "TombaRecomp Recompiled"
