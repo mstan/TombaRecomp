@@ -6,7 +6,8 @@
       "name": "RetroAchievements: sign in and account progress",
       "auto_play": false,
       "steps": [
-        "Open Mods, enable RetroAchievements, and sign in with your account.",
+        "Open Mods and enable RetroAchievements. A previously saved sign-in should return automatically; otherwise sign in once.",
+        "After the game is identified, choose View achievements and check that the browser shows this game's official achievement list.",
         "Choose Play, then use Resume in this panel. Press Shift+F6 to view achievement progress.",
         "Check the account and progress shown. Sign out through Mods only when you want to end this account check."
       ],
