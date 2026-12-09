@@ -7,12 +7,19 @@ It is disabled by default and currently supports the USA disc (SCUS-94236).
 ## Enabling it
 
 1. Use the OpenGL renderer and enable the render thread and present thread.
-2. Use a display with a refresh rate above 60 Hz, such as 120 Hz.
-3. Turn Widescreen off in Mods, then enable Frame Interpolation.
-4. Start the game. Changes to these options apply on the next game start.
+2. Enable Frame Interpolation in Mods. Widescreen can stay enabled.
+3. Choose a Frame rate: **Display refresh rate** (default), **360**, **240**,
+   **180**, **165**, **144**, **120**, or **60**.
+4. Start the game. Enabling or disabling the mod applies on the next game start.
 
-Widescreen remains enabled by default. Enabling interpolation does not change
-that saved choice; interpolation requires a 4:3 gameplay view.
+The rate choice is saved. Display refresh rate follows the screen the game is
+on; a fixed value sets the presentation target. A display above 60 Hz can show
+additional images, while 60 keeps the original frame rate. Your display determines
+how many of the rendered images it can show. The in-game Mods control can change
+the rate during play without changing game speed.
+
+Widescreen remains enabled by default. The interpolated view uses the same
+expanded geometry, backdrop layout and HUD anchors as the original wide images.
 
 Movies, held frames, fast-forward, netplay, scene changes and unsupported
 presentation combinations retain the game's original images. HUD and menu

@@ -33,6 +33,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "presentation_gpu.h"
+#include "presentation_wide.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -114,6 +115,7 @@ typedef struct TfiFrame {
     uint32_t nuploads;
     int16_t uploads[TFI_MAX_UPLOADS][4];
     TfiEnv env;
+    PsxPresentationWideLayout wide;
     double h, ofx, ofy;       /* GTE projection */
     TfiView camera;           /* VIEW_CAMERA at the scene start */
     /* Top-down map areas (overlay INFO2): the 2D camera in map pixels. The
@@ -125,6 +127,8 @@ typedef struct TfiFrame {
     TfiPacket packets[TFI_MAX_PACKETS];        /* OT (draw) order */
     uint32_t by_owner[TFI_MAX_PACKETS];        /* packet indices grouped by owner, emission order */
     uint32_t words[TFI_MAX_WORDS];
+    /* Captured on the emulation thread; only command-start entries are used. */
+    PsxPresentationWidePrimitive wide_words[TFI_MAX_WORDS];
     TfiSpan spans[TFI_MAX_SPANS];
     TfiOwner owners[TFI_MAX_OWNERS];
     TfiModel models[TFI_MAX_MODELS];

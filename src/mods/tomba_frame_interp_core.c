@@ -150,6 +150,7 @@ void tfi_frame_begin(TfiFrame *frame, uint64_t seq) {
     frame->topdown = 0;
     frame->cam2d[0] = frame->cam2d[1] = 0;
     memset(&frame->env, 0, sizeof frame->env);
+    memset(&frame->wide, 0, sizeof frame->wide);
     frame->h = frame->ofx = frame->ofy = 0;
     memset(&frame->camera, 0, sizeof frame->camera);
     frame->npackets = frame->nwords = frame->nspans = 0;
@@ -249,6 +250,8 @@ int tfi_frame_packet(TfiFrame *frame, uint32_t addr, uint16_t bucket,
     p->model = -1;
     p->ordinal = 0;
     memcpy(frame->words + frame->nwords, words, (size_t)nwords * 4u);
+    memset(frame->wide_words + frame->nwords, 0,
+           (size_t)nwords * sizeof frame->wide_words[0]);
     frame->nwords += nwords;
     return 1;
 }
@@ -387,6 +390,10 @@ int tfi_pair_ok(const TfiFrame *older, const TfiFrame *newer,
     if (!older || !newer || older->refuse || newer->refuse) return 0;
     if (newer->seq != older->seq + 1) return 0;
     if (older->scene != newer->scene) return 0;
+    if (older->env.clip_x1 - older->env.clip_x0 != newer->env.clip_x1 - newer->env.clip_x0 ||
+        older->env.clip_y1 - older->env.clip_y0 != newer->env.clip_y1 - newer->env.clip_y0) return 0;
+    if (!psx_presentation_wide_compatible(&older->wide, &newer->wide)) return 0;
+    if (older->wide.active && (older->wide.width <= 0 || older->wide.width > 1024)) return 0;
     if (older->env.clip_x0 != display_x || older->env.clip_y0 != display_y) return 0;
     if (older->h != newer->h || older->ofx != newer->ofx || older->ofy != newer->ofy) return 0;
     /* A camera cut is not motion: the view translation jumped further than
@@ -422,6 +429,8 @@ typedef struct Builder {
     int *owner_motion;             /* per newer owner: MOTION_* */
     int *owner_old;                /* matching older owner index or -1 */
     double *owner_delta;           /* TRANSLATE offsets, 2 per owner */
+    PsxPresentationWidePrimitive wide_primitive;
+    int wide_phase, wide_backdrop;
 } Builder;
 
 static uint32_t push_material(Builder *b, const PsxPresentationMaterial *m) {
@@ -442,17 +451,24 @@ static int push_triangle(Builder *b, uint32_t material,
     t->identity = o->triangle_count;
     t->resource = material;
     t->flags = PSX_PRESENTATION_AFFINE_UV;
-    for (unsigned i = 0; i < 3; ++i) t->vertices[i] = v[i];
+    for (unsigned i = 0; i < 3; ++i) {
+        t->vertices[i] = v[i];
+        const PsxPresentationWideLayout *wide = &b->older->wide;
+        t->vertices[i].x = psx_presentation_wide_x(wide, &b->wide_primitive,
+                                                 b->wide_backdrop, v[i].x);
+        if (wide->active && !b->wide_primitive.cancel_view_shift)
+            t->vertices[i].x += (b->newer->wide.view_shift - wide->view_shift) * b->f;
+    }
     return 1;
 }
 
 static void base_material(Builder *b, PsxPresentationMaterial *m) {
     memset(m, 0, sizeof *m);
     m->semi = -1;
-    m->clip[0] = (int16_t)b->clip[0];
-    m->clip[1] = (int16_t)b->clip[1];
-    m->clip[2] = (int16_t)b->clip[2];
-    m->clip[3] = (int16_t)b->clip[3];
+    int clip[4];
+    memcpy(clip, b->clip, sizeof clip);
+    psx_presentation_wide_clip(&b->older->wide, clip);
+    for (unsigned i = 0; i < 4; ++i) m->clip[i] = (int16_t)clip[i];
     m->texture_window = b->e2 & 0xFFFFFu;
     m->filter = b->params->filter;
     m->texture_version = b->params->texture_version;
@@ -528,8 +544,19 @@ static void emit_fill(Builder *b, int x, int y, int w, int h, uint32_t color) {
     m.clip[1] = (int16_t)(y < 0 ? 0 : y > 511 ? 511 : y);
     m.clip[2] = (int16_t)(x + w - 1 > 1023 ? 1023 : x + w - 1);
     m.clip[3] = (int16_t)(y + h - 1 > 511 ? 511 : y + h - 1);
+    int clip[4] = { m.clip[0], m.clip[1], m.clip[2], m.clip[3] };
+    psx_presentation_wide_clip(&b->older->wide, clip);
+    for (unsigned i = 0; i < 4; ++i) m.clip[i] = (int16_t)clip[i];
     m.filter = 0;
     const uint32_t mat = push_material(b, &m);
+    const PsxPresentationWidePrimitive saved_primitive = b->wide_primitive;
+    const int saved_backdrop = b->wide_backdrop;
+    if (b->older->wide.active && x <= b->older->wide.native_x &&
+        x + w >= b->older->wide.native_x + b->older->wide.native_width) {
+        memset(&b->wide_primitive, 0, sizeof b->wide_primitive);
+        b->wide_primitive.cancel_view_shift = 1;
+        b->wide_backdrop = 1;
+    }
     /* A fill writes 15-bit VRAM: drop the low three bits per channel and
      * expand in the native renderer's basis, or the in-between background
      * differs from the native one (Tomba's sky #6097F9 shows as 96,144,248). */
@@ -549,6 +576,8 @@ static void emit_fill(Builder *b, int x, int y, int w, int h, uint32_t color) {
     const PsxPresentationDrawVertex t0[3] = { v[0], v[1], v[2] }, t1[3] = { v[1], v[2], v[3] };
     push_triangle(b, mat, t0);
     push_triangle(b, mat, t1);
+    b->wide_primitive = saved_primitive;
+    b->wide_backdrop = saved_backdrop;
 }
 
 static int rect_hits_upload(const TfiFrame *f, int x0, int y0, int x1, int y1) {
@@ -632,6 +661,10 @@ static int emit_packet(Builder *b, const TfiPacket *p, const Motion *mo) {
         if (!n || n == 0xFFFF) return 0;
         const uint32_t *c = w + i;
         const uint32_t op = c[0] >> 24;
+        b->wide_primitive = b->newer->wide_words[p->word + i];
+        psx_presentation_wide_phase_note(&b->wide_phase, op);
+        b->wide_backdrop = psx_presentation_wide_backdrop(&b->older->wide,
+            &b->wide_primitive, b->wide_phase, op);
         if (op == 0xE1) b->e1 = c[0] & 0x3FFFu;
         else if (op == 0xE2) b->e2 = c[0] & 0xFFFFFu;
         else if (op == 0xE3) {
