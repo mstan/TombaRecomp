@@ -15,14 +15,6 @@ and interpolated images.
 Updates the shared engine and launcher together, including the controller
 Type and Input selections. Existing saved choices remain authoritative.
 
-The Windows package carries a `recomplauncher.json`, so RecompLauncher can
-check your disc, start the game with it and back up your memory cards. Under
-RecompLauncher the Linux AppImage now keeps its memory cards, settings and
-caches in the game's `recompdata` folder instead of
-`~/.local/share/TombaRecomp-USA`; if you already played the Linux build through
-RecompLauncher, copy your `saves` folder across once. Started any other way,
-nothing changes.
-
 ## 1.0.0
 
 The first stable release retains the gameplay and presentation features from
