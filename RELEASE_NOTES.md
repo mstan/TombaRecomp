@@ -1,5 +1,15 @@
 # Tomba! (USA) release notes
 
+## 1.0.1
+
+Removes the retired shared Frame interpolation, Smooth motion and
+Smooth-motion method controls. The newer Frame Interpolation mod remains
+available in Mods for the supported USA disc. It requires OpenGL, render and
+present threads, a display above 60 Hz and Widescreen off.
+
+Updates the shared engine and launcher together, including the controller
+Type and Input selections. Existing saved choices remain authoritative.
+
 ## 1.0.0
 
 The first stable release retains the gameplay and presentation features from
