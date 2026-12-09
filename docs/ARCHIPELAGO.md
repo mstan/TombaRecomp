@@ -5,6 +5,12 @@ In the launcher, open **Mods**, enable **TCP Debug Server** in **Advanced**,
 and launch the game. The launcher remembers the choice. Disable the feature
 before your next launch to turn the server off.
 
+`title.toml` also sets `build.release_diag_rings = true`, separately from
+`release_tcp_debug`. With an engine that has the player diagnostic-ring
+policy, Tomba's release builds keep the full development set of diagnostic
+history rings, so history queries over TCP work in the shipped game; other
+titles compile those rings out of player builds.
+
 The server listens on **127.0.0.1:4370** by default and lets local tools read
 and write game memory. The existing `[runtime] debug_port` setting in
 `game.toml`, or `--debug-port <port>`, changes the port. Choosing a port alone
