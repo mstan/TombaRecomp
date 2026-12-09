@@ -21,13 +21,15 @@
  *   VIEW_CAMERA 0x1F8000C0, NEXT_PRIM 0x1F800164, CURRENT_OT 0x1F8001E0,
  *   FRAME_BUFFER_INDEX 0x1F8001F4; GAME area/section word 0x8009BCC8.
  *
- * Requirements: OpenGL with the render and present threads, a display faster
- * than the game, and the 4:3 view (native-wide presents are not armed).
+ * Requirements: OpenGL with the render and present threads. Presentation rate
+ * is independent of native gameplay cadence; the shared wide layout also
+ * carries the Widescreen mod's margins and HUD placement into extra images.
  */
 #include "mod_plugins.h"
 #include "cpu_state.h"
 #include "presentation_gpu.h"
 #include "gpu_render.h"
+#include "gpu.h"
 #include "gpu_gl_renderer.h"
 #include "tomba_frame_interp_core.h"
 
@@ -68,6 +70,22 @@ typedef struct Slot {
 
 static Slot s_slots[SLOTS];
 static int s_enabled;
+
+static int frame_rate_value(const char *value) {
+    static const struct { const char *value; int fps; } choices[] = {
+        { "display", 0 }, { "360", 360 }, { "240", 240 }, { "180", 180 },
+        { "165", 165 }, { "144", 144 }, { "120", 120 }, { "60", 60 }
+    };
+    for (size_t i = 0; value && i < sizeof choices / sizeof choices[0]; ++i)
+        if (!strcmp(value, choices[i].value)) return choices[i].fps;
+    return -1;
+}
+
+static int frame_rate_changed(const char *option, const char *value) {
+    if (!s_enabled || !option || strcmp(option, "frame-rate")) return 0;
+    const int fps = frame_rate_value(value);
+    return fps >= 0 ? psx_presentation_gpu_set_target_fps(fps) : 0;
+}
 static int s_building = -1;            /* emulation thread */
 static uint64_t s_seq = 1;             /* emulation thread */
 static int s_camera_valid;             /* this frame's VIEW_CAMERA is captured */
@@ -126,13 +144,14 @@ static int stats_command(const char *args, char *reply, int cap) {
         return 0;
     }
     return snprintf(reply, (size_t)cap,
-        "flips=%llu dropped=%llu refused_records=%llu snap_ok=%llu snap_fail=%llu "
+        "target_fps=%d flips=%llu dropped=%llu refused_records=%llu snap_ok=%llu snap_fail=%llu "
         "present=%llu latched=%llu unlatched=%llu stale=%llu stale_max=%llu reused=%llu "
         "built=%llu build_refused=%llu ref_marker=%llu ref_ot=%llu ref_seal=%llu rate_gated=%llu "
         "build_ns=%llu render_ns=%llu prepare_max_ns=%llu last_tris=%llu last_slow=%llu "
         "m_lerp=%llu m_anchor=%llu m_reproj=%llu m_still=%llu m_camera=%llu "
         "cam_samples=%llu cam_moving=%llu cam_dx=%d cam_dy=%d f_milli=%u "
         "td_anchor_ok=%llu td_anchor_fail=%llu",
+        psx_presentation_gpu_target_fps(),
         (unsigned long long)st_flips, (unsigned long long)st_dropped,
         (unsigned long long)st_refused_records, (unsigned long long)st_snap_ok,
         (unsigned long long)st_snap_fail, (unsigned long long)st_present,
@@ -415,6 +434,8 @@ static void on_flip(CPUState *cpu, uint32_t address) {
         s_diag_check_map = frame->topdown;
         /* DrawOTag(this OT) runs under the other buffer's DRAWENV. */
         read_drawenv(&frame->env, OT_FRAMEBUFFER + (fbi ^ 1u) * OT_STRIDE + OT_DRAWENV);
+        gpu_ws_presentation_layout(frame->env.clip_x0,
+            frame->env.clip_x1 - frame->env.clip_x0 + 1, &frame->wide);
         const uint32_t ot_phys = phys(ot);
         uint32_t addr = phys(ot + (TFI_OT_ENTRIES - 1) * 4u);
         uint16_t bucket = TFI_OT_ENTRIES - 1;
@@ -427,7 +448,13 @@ static void on_flip(CPUState *cpu, uint32_t address) {
             if (len) {
                 for (unsigned i = 0; i < len && i < 256; ++i)
                     words[i] = psx_mod_read_word(0x80000000u | (addr + 4u + i * 4u));
+                const uint32_t first_word = frame->nwords;
                 if (!tfi_frame_packet(frame, addr, bucket, words, (uint16_t)len)) break;
+                if (frame->wide.active) {
+                    for (unsigned i = 0; i < len; ++i)
+                        gpu_ws_presentation_primitive(addr + 4u + i * 4u,
+                            words + i, len - i, &frame->wide_words[first_word + i]);
+                }
             }
             const uint32_t next = tag & 0xFFFFFFu;
             if (next == 0xFFFFFFu) break;
@@ -527,7 +554,7 @@ static void unlatch(void) {
 /* Native present boundary: remember which completed pair surrounds the image
  * now on display. Always keeps the native image (returns 0). */
 static int on_present(void *user, int x, int y, int w, int h, int repeated, int crop[4]) {
-    (void)user; (void)w; (void)h; (void)repeated; (void)crop;
+    (void)user; (void)repeated; (void)crop;
     unlatch();
     /* The image on display is the frame before the newest completed one
      * (FlipFrame captures frame j+1 before frame j reaches the screen). If
@@ -540,7 +567,11 @@ static int on_present(void *user, int x, int y, int w, int h, int repeated, int 
     }
     for (int i = 0; best_new >= 0 && i < SLOTS; ++i) {
         if (i == best_new || atomic_load(&s_slots[i].state) != SLOT_READY) continue;
-        if (tfi_pair_ok(s_slots[i].frame, s_slots[best_new].frame, x, y)) best_old = i;
+        const TfiFrame *frame = s_slots[i].frame;
+        const int output_width = frame->wide.active ? frame->wide.width :
+            frame->env.clip_x1 - frame->env.clip_x0 + 1;
+        if (output_width == w && frame->env.clip_y1 - frame->env.clip_y0 + 1 == h &&
+            tfi_pair_ok(frame, s_slots[best_new].frame, x, y)) best_old = i;
     }
     atomic_fetch_add(&st_present, 1);
     /* Full-rate only. The in-between after native j shows content from j+1;
@@ -703,6 +734,7 @@ static int allocate(void) {
 static void tomba_frame_interp_deactivate(void) {
     if (!s_enabled) return;
     s_enabled = 0;
+    psx_presentation_gpu_set_wide_display_rate(0);
     psx_presentation_gpu_set_native_display_rate(0);
     psx_presentation_gpu_set_display_rate(NULL);
     psx_presentation_gpu_set_provider(NULL, NULL);
@@ -728,9 +760,18 @@ static void tomba_frame_interp_activate(void) {
     psx_presentation_gpu_set_provider(on_present, NULL);
     psx_presentation_gpu_set_display_rate(on_prepare);
     psx_presentation_gpu_set_native_display_rate(1);
+    psx_presentation_gpu_set_wide_display_rate(1);
+    char value[32];
+    int fps = 0;
+    if (psx_mod_option_value(PKG, FEATURE, "frame-rate", value, sizeof value)) {
+        const int selected = frame_rate_value(value);
+        if (selected >= 0) fps = selected;
+    }
+    (void)psx_presentation_gpu_set_target_fps(fps);
     begin_next_frame();
     fprintf(stdout, "tomba: display-rate frame interpolation active "
-                    "(OpenGL, render + present threads, 4:3 view)\n");
+                    "(OpenGL, render + present threads, target %s)\n",
+                    fps ? value : "display refresh rate");
 }
 
 static void tomba_frame_interp_restore(void) {
@@ -811,6 +852,7 @@ PSX_MOD_CONSTRUCTOR(tomba_register_frame_interp_plugin) {
     (void)psx_mod_register_activation_plugin(PLUGIN, tomba_frame_interp_activate);
     (void)psx_mod_register_session_reset_plugin(PLUGIN, tomba_frame_interp_deactivate);
     (void)psx_mod_register_savestate_plugin(PLUGIN, tomba_frame_interp_restore);
+    (void)psx_mod_register_option_changed_plugin(PLUGIN, frame_rate_changed);
     (void)psx_mod_register_command("tomba_fi_stats", stats_command);
     for (size_t i = 0; i < sizeof k_hooks / sizeof k_hooks[0]; ++i)
         (void)psx_mod_register_function_entry_plugin(PLUGIN, k_hooks[i].address,

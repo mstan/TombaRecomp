@@ -4,8 +4,10 @@
 
 Removes the retired shared Frame interpolation, Smooth motion and
 Smooth-motion method controls. The newer Frame Interpolation mod remains
-available in Mods for the supported USA disc. It requires OpenGL, render and
-present threads, a display above 60 Hz and Widescreen off.
+available in Mods for the supported USA disc, and works alongside Widescreen.
+Its Frame rate dropdown defaults to Display refresh rate and also offers 360,
+240, 180, 165, 144, 120 and 60. The choice is saved; gameplay keeps its original
+speed. OpenGL with the render and present threads is required.
 
 Updates the shared engine and launcher together, including the controller
 Type and Input selections. Existing saved choices remain authoritative.

@@ -3,7 +3,7 @@ id = "tomba.enhancement.geometry-interpolation"
 version = "1.0.0"
 name = "Frame Interpolation"
 author = "RaikouSRL"
-description = "Experimental: draws extra in-between images on displays faster than 60 Hz (120 Hz, 144 Hz and up). The game still runs at its original speed."
+description = "Experimental: draws extra in-between images at the selected presentation rate, including with Widescreen enabled. The game still runs at its original speed."
 resolver = "declarative"
 save_compatibility = "shared"
 
@@ -14,9 +14,50 @@ disc_sha256 = "25ada3dd51e70eb9f9218cd83fb02d73139750229fb44b012d62d183ab32eb13"
 [[feature]]
 id = "geometry-interpolation"
 name = "Frame Interpolation"
-description = "Shows in-between images at your display's refresh rate. Objects and models move between the two real frames around them; HUD, menus and scene cuts keep the original images. Needs OpenGL with the render and present threads on, a display above 60 Hz, and the Widescreen mod off."
+description = "Shows in-between images at the selected frame rate. Objects and models move between the two real frames around them; HUD, menus and scene cuts keep the original images. Supports the Widescreen mod. Needs OpenGL with the render and present threads on."
 group = "Display"
 default_enabled = false
+
+[[option]]
+feature = "geometry-interpolation"
+id = "frame-rate"
+label = "Frame rate"
+description = "Display refresh rate follows the screen the game is on. A fixed value sets the presentation target while gameplay keeps its original speed. 60 keeps the original frame rate."
+group = "Display"
+type = "choice"
+default = "display"
+
+[[option.choice]]
+value = "display"
+label = "Display refresh rate"
+
+[[option.choice]]
+value = "360"
+label = "360"
+
+[[option.choice]]
+value = "240"
+label = "240"
+
+[[option.choice]]
+value = "180"
+label = "180"
+
+[[option.choice]]
+value = "165"
+label = "165"
+
+[[option.choice]]
+value = "144"
+label = "144"
+
+[[option.choice]]
+value = "120"
+label = "120"
+
+[[option.choice]]
+value = "60"
+label = "60"
 
 [[plugin]]
 feature = "geometry-interpolation"
