@@ -2,10 +2,12 @@
   "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
   "format": 1,
   "repo": "mstan/TombaRecomp",
+  "name": "Tomba! Recompiled",
   "inputs": [
     {
       "id": "game",
-      "label": "Your Tomba! (USA) disc image, SCUS-94236: a .chd, a .cue with its .bin, a .bin or an .iso.",
+      "label": "Your Tomba! (USA) disc image, SCUS-94236: a .chd, a .cue with its .bin, a .bin, an .img or an .iso.",
+      "help": "Keep the raw .cue/.bin or .chd dump: a 2048-byte .iso or .img drops the game's streamed audio.",
       "formats": [{ "type": "file", "extensions": ["chd", "cue", "bin", "img", "iso"] }],
       "check": { "ids": ["SCUS-94236"] },
       "dumps": [
@@ -19,14 +21,13 @@
     "env": {
       "TOMBA_RECOMP_DATA_DIR": "{data}",
       "PSX_RESIDENT_CACHE": "{data}/cache/seamless",
-      "PSXRECOMP_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles"
+      "PSXRECOMP_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles",
+      "XDG_CACHE_HOME": "{data}/cache"
     }
   },
   "saves": [
     "{install}/saves",
-    "{install}/settings.toml",
-    "{data}/saves",
-    "{data}/settings.toml"
+    "{data}/saves"
   ],
   "settings": [
     {
