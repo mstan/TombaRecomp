@@ -570,7 +570,9 @@ static int on_present(void *user, int x, int y, int w, int h, int repeated, int 
         const TfiFrame *frame = s_slots[i].frame;
         const int output_width = frame->wide.active ? frame->wide.width :
             frame->env.clip_x1 - frame->env.clip_x0 + 1;
-        if (output_width == w && frame->env.clip_y1 - frame->env.clip_y0 + 1 == h &&
+        /* Scanout may crop the bottom of a taller draw band (224 from 240).
+         * The private target keeps the band; presentation samples its crop. */
+        if (output_width == w && h > 0 && frame->env.clip_y1 - frame->env.clip_y0 + 1 >= h &&
             tfi_pair_ok(frame, s_slots[best_new].frame, x, y)) best_old = i;
     }
     atomic_fetch_add(&st_present, 1);

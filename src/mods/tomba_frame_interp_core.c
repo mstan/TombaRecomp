@@ -431,7 +431,42 @@ typedef struct Builder {
     double *owner_delta;           /* TRANSLATE offsets, 2 per owner */
     PsxPresentationWidePrimitive wide_primitive;
     int wide_phase, wide_backdrop;
+    int wide_cover;
+    double cover_left, cover_width;
+    uint32_t cover_color;
 } Builder;
+
+static void flat_cover(Builder *b, double x, double width, uint32_t color) {
+    const PsxPresentationWideLayout *wide = &b->older->wide;
+    if (!wide->active || !psx_presentation_wide_flat_cover(
+            x, width, wide->native_x, wide->native_width)) return;
+    b->wide_cover = 1;
+    b->cover_left = x;
+    b->cover_width = width;
+    b->cover_color = color;
+}
+
+/* The native mono-quad path routes semi-transparent axis-aligned boxes to
+ * its flat-rectangle renderer, regardless of corner emission order. */
+static int quad_rect(const double x[4], const double y[4], double *left,
+                     double *top, double *width, double *height) {
+    double x0 = x[0], x1 = x[0], y0 = y[0], y1 = y[0];
+    for (unsigned i = 1; i < 4; ++i) {
+        if (x[i] < x0) x0 = x[i];
+        if (x[i] > x1) x1 = x[i];
+        if (y[i] < y0) y0 = y[i];
+        if (y[i] > y1) y1 = y[i];
+    }
+    if (!(x1 > x0 && y1 > y0)) return 0;
+    unsigned corners = 0;
+    for (unsigned i = 0; i < 4; ++i) {
+        if ((x[i] != x0 && x[i] != x1) || (y[i] != y0 && y[i] != y1)) return 0;
+        corners |= 1u << ((x[i] == x1 ? 1u : 0u) | (y[i] == y1 ? 2u : 0u));
+    }
+    if (corners != 15u) return 0;
+    *left = x0; *top = y0; *width = x1 - x0; *height = y1 - y0;
+    return 1;
+}
 
 static uint32_t push_material(Builder *b, const PsxPresentationMaterial *m) {
     TfiOutput *o = b->out;
@@ -454,6 +489,14 @@ static int push_triangle(Builder *b, uint32_t material,
     for (unsigned i = 0; i < 3; ++i) {
         t->vertices[i] = v[i];
         const PsxPresentationWideLayout *wide = &b->older->wide;
+        if (b->wide_cover) {
+            t->vertices[i].x = (v[i].x - b->cover_left) * wide->width / b->cover_width;
+            /* wide_flat_rect_direct uses the native 15-bit colour basis. */
+            for (unsigned ch = 0; ch < 3; ++ch)
+                t->vertices[i].color[ch] =
+                    (float)(((b->cover_color >> (ch * 8)) & 0xFFu) & 0xF8u) / 255.0f;
+            continue;
+        }
         t->vertices[i].x = psx_presentation_wide_x(wide, &b->wide_primitive,
                                                  b->wide_backdrop, v[i].x);
         if (wide->active && !b->wide_primitive.cancel_view_shift)
@@ -468,6 +511,7 @@ static void base_material(Builder *b, PsxPresentationMaterial *m) {
     int clip[4];
     memcpy(clip, b->clip, sizeof clip);
     psx_presentation_wide_clip(&b->older->wide, clip);
+    if (b->wide_cover) { clip[0] = 0; clip[2] = b->older->wide.width - 1; }
     for (unsigned i = 0; i < 4; ++i) m->clip[i] = (int16_t)clip[i];
     m->texture_window = b->e2 & 0xFFFFFu;
     m->filter = b->params->filter;
@@ -661,6 +705,7 @@ static int emit_packet(Builder *b, const TfiPacket *p, const Motion *mo) {
         if (!n || n == 0xFFFF) return 0;
         const uint32_t *c = w + i;
         const uint32_t op = c[0] >> 24;
+        b->wide_cover = 0;
         b->wide_primitive = b->newer->wide_words[p->word + i];
         psx_presentation_wide_phase_note(&b->wide_phase, op);
         b->wide_backdrop = psx_presentation_wide_backdrop(&b->older->wide,
@@ -711,6 +756,24 @@ static int emit_packet(Builder *b, const TfiPacket *p, const Motion *mo) {
                     if (v == 0) clut = (uint16_t)(c[k] >> 16);
                     if (v == 1) tp = (uint16_t)(c[k] >> 16);
                     ++k;
+                }
+            }
+            if (b->older->wide.active && !tex && !gouraud && count == 4) {
+                double x, y, width, height;
+                if (quad_rect(xs, ys, &x, &y, &width, &height)) {
+                    const int full_display = xs[0] == xs[2] && xs[1] == xs[3] &&
+                        ys[0] == ys[1] && ys[2] == ys[3] &&
+                        xs[1] > xs[0] && ys[2] > ys[0] &&
+                        xs[0] <= b->ofs_x && xs[1] >= b->ofs_x + b->older->wide.native_width &&
+                        ys[0] <= b->ofs_y && ys[2] >= b->ofs_y +
+                            b->older->env.clip_y1 - b->older->env.clip_y0 + 1;
+                    if (semi || full_display) flat_cover(b, x, width, c[0]);
+                    if (b->wide_cover) {
+                        /* Match the native flat-rectangle route, including
+                         * corner order, so the cover blends exactly once. */
+                        xs[0] = xs[2] = x; xs[1] = xs[3] = x + width;
+                        ys[0] = ys[1] = y; ys[2] = ys[3] = y + height;
+                    }
                 }
             }
             PsxPresentationMaterial m;
@@ -843,6 +906,7 @@ static int emit_packet(Builder *b, const TfiPacket *p, const Motion *mo) {
                 continue;
             }
             if (rw > 0 && rh > 0) {
+                if (!tex) flat_cover(b, x, rw, c[0]);
                 PsxPresentationMaterial m;
                 base_material(b, &m);
                 int u1 = u0 + rw, v1 = v0 + rh, lim[4] = { 0, 0, 255, 255 };

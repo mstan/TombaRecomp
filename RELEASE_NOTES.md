@@ -9,6 +9,9 @@ Its Frame rate dropdown defaults to Display refresh rate and also offers 360,
 240, 180, 165, 144, 120 and 60. The choice is saved; gameplay keeps its original
 speed. OpenGL with the render and present threads is required.
 
+Pause-screen darkening covers the full widescreen view consistently in native
+and interpolated images.
+
 Updates the shared engine and launcher together, including the controller
 Type and Input selections. Existing saved choices remain authoritative.
 
