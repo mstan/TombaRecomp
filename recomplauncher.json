@@ -1,0 +1,57 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "mstan/TombaRecomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Tomba! (USA) disc image, SCUS-94236: a .chd, a .cue with its .bin, a .bin or an .iso.",
+      "formats": [{ "type": "file", "extensions": ["chd", "cue", "bin", "img", "iso"] }],
+      "check": { "ids": ["SCUS-94236"] },
+      "dumps": [
+        { "name": "USA", "size": 280193760, "crc32": "b00ecb0d" }
+      ]
+    }
+  ],
+  "start": {
+    "program": ["TombaRecomp.exe", "TombaRecomp-USA-linux-x86_64.AppImage"],
+    "args": ["--disc", "{input:game}"],
+    "env": {
+      "TOMBA_RECOMP_DATA_DIR": "{data}",
+      "PSX_RESIDENT_CACHE": "{data}/cache/seamless",
+      "PSXRECOMP_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles"
+    }
+  },
+  "saves": [
+    "{install}/saves",
+    "{install}/settings.toml",
+    "{data}/saves",
+    "{data}/settings.toml"
+  ],
+  "settings": [
+    {
+      "id": "launch",
+      "label": "Start",
+      "help": "Play goes straight into the game, or opens Tomba's own launcher first for its Mods, Controls and Memory Cards pages.",
+      "in": "args",
+      "choices": [
+        { "label": "Straight into the game", "args": ["--no-launcher"] },
+        { "label": "Tomba's launcher first", "args": [] }
+      ]
+    }
+  ],
+  "folders": {
+    "saves": [
+      { "path": "{install}/saves", "if": "{install}/TombaRecomp.exe" },
+      { "path": "{data}/saves" }
+    ],
+    "mods": [
+      { "path": "{install}/mods", "if": "{install}/TombaRecomp.exe" },
+      { "path": "{data}/mods" }
+    ]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "open": "mods" },
+    { "id": "saves", "label": "Open Memory Cards", "open": "saves" }
+  ]
+}
