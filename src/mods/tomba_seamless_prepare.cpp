@@ -11,12 +11,12 @@
 #include <cstdio>
 #include <cstring>
 #include <iterator>
-#include <stdexcept>
+#include <memory>
+#include <recomp_compression.h>
 #include <string>
 #include <vector>
 
 namespace {
-using Bytes = std::vector<uint8_t>;
 struct CatalogEntry {
     const char *path;
     uint32_t lba, size;
@@ -40,56 +40,25 @@ std::string digest(const uint8_t *p, size_t n) {
     return hex;
 }
 
-/* 8003EF50: 16 flag bits, least significant first; 0 = literal, 1 =
- * (distance:u8, length:u8) copied forward with overlap. The game checks the
- * output size only after a whole token, so up to 254 bytes past the declared
- * size are produced; `state` is the decoder's final flag word and bit index. */
-Bytes decode(const uint8_t *raw, size_t n, uint32_t &declared, uint32_t &state) {
-    if (n < 10 || std::memcmp(raw, "GAM\0", 4)) throw std::runtime_error("GAM header");
-    declared = uint32_t(raw[4]) | uint32_t(raw[5]) << 8 | uint32_t(raw[7]) << 8 | uint32_t(raw[6]) << 16;
-    if (!declared || declared > 2 * 1024 * 1024) throw std::runtime_error("GAM size");
-    Bytes out;
-    out.reserve(declared + 255);
-    size_t pos = 10;
-    unsigned bit = 0, flags = raw[8] | unsigned(raw[9]) << 8;
-    while (out.size() < declared) {
-        if (pos >= n) throw std::runtime_error("GAM literal bound");
-        if (flags & (1u << bit)) {
-            if (pos + 2 > n) throw std::runtime_error("GAM token bound");
-            unsigned distance = raw[pos++], length = raw[pos++];
-            if (!distance || distance > out.size() || !length) throw std::runtime_error("GAM reference");
-            while (length--) out.push_back(out[out.size() - distance]);
-        } else {
-            out.push_back(raw[pos++]);
-        }
-        if (++bit == 16) {
-            if (pos + 2 > n) throw std::runtime_error("GAM flags bound");
-            flags = raw[pos] | unsigned(raw[pos + 1]) << 8;
-            pos += 2;
-            bit = 0;
-        }
-    }
-    state = flags | bit << 16;
-    return out;
-}
-
 /* Original GAM files must decode to their catalogued output; a decode
  * mismatch there is a codec defect and fails preparation. A mod-changed GAM
  * file that does not decode keeps the game's own decompressor for it. */
 int derive(PSXResidentSink *sink, uint32_t file, const uint8_t *data, uint32_t size, int stock, void *) {
     const auto &item = catalog[file];
     if (!item.decoded_size) return 1;
-    uint32_t declared = 0, state = 0;
-    Bytes out;
-    try {
-        out = decode(data, size, declared, state);
-    } catch (const std::exception &) {
+    // The last token can extend 254 bytes beyond the declared size.
+    constexpr uint32_t limit = 2u << 20;
+    rcc_buffer out;
+    rcc_gam_state state;
+    if (rcc_decode_gam_v1(data, size, limit + 254, &out, &state) != RCC_OK)
         return stock ? 0 : 1;
-    }
-    if (stock && (out.size() != item.decoded_size || digest(out.data(), out.size()) != item.decoded_sha256))
+    const auto release = [](rcc_buffer *p) { rcc_release_v1(p); };
+    const std::unique_ptr<rcc_buffer, decltype(release)> owner(&out, release);
+    if (state.size > limit) return stock ? 0 : 1;
+    if (stock && (out.size != item.decoded_size || digest(out.data, out.size) != item.decoded_sha256))
         return 0;
-    const uint32_t meta[4] = {declared, state, uint32_t(out.size()), 0};
-    return psx_resident_emit(sink, file, kGamTag, meta, out.data(), uint32_t(out.size()));
+    const uint32_t meta[4] = {state.size, state.flags, uint32_t(out.size), 0};
+    return psx_resident_emit(sink, file, kGamTag, meta, out.data, uint32_t(out.size));
 }
 }  // namespace
 

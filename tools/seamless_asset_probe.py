@@ -15,6 +15,7 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import sys
 import time
 
 DISC_SHA1 = "c259ec7ff6ef4163913991f4e4db2eff71702818"
@@ -22,44 +23,17 @@ CODEC = "tomba-gam-8003ef50-v1"
 MAX_OUTPUT = 2 * 1024 * 1024
 
 
-def decode_gam(data: bytes) -> bytes:
-    """Decode a self-contained GAM stream, rejecting references to old RAM.
-
-    8003EF50: flags are 16 bits, least significant bit first; 0 is a literal,
-    1 is (distance:u8, length:u8). 8005B77C copies forward, allowing overlap.
-    The peculiar output-size expression follows the original instructions.
-    RAM/scratchpad side effects and elapsed guest time are deliberately absent.
-    """
-    if len(data) < 10 or data[:4] != b"GAM\0":
-        raise ValueError("missing GAM header")
-    size = struct.unpack_from("<H", data, 4)[0] | data[7] << 8 | data[6] << 16
-    if not 0 < size <= MAX_OUTPUT:
+def decode_gam(data: bytes, framework_root=None, work=None) -> bytes:
+    root = framework_root or Path(__file__).resolve().parents[1] / "psxrecomp"
+    sys.path.insert(0, str(root / "tools"))
+    try:
+        from compression_tools import decoder
+        output, declared, _ = decoder(work).decode_gam(data, MAX_OUTPUT + 254)
+    finally:
+        sys.path.pop(0)
+    if declared > MAX_OUTPUT:
         raise ValueError("output size outside supported bound")
-    out = bytearray()
-    pos = 8
-    while len(out) < size:
-        if pos + 2 > len(data):
-            raise ValueError("truncated flag word")
-        flags = int.from_bytes(data[pos:pos + 2], "little")
-        pos += 2
-        for bit in range(16):
-            if len(out) >= size:
-                break
-            count = 2 if flags & (1 << bit) else 1
-            if pos + count > len(data):
-                raise ValueError("truncated token")
-            if count == 1:
-                out.append(data[pos])
-            else:
-                distance, length = data[pos:pos + 2]
-                if not 0 < distance <= len(out) or not length:
-                    raise ValueError("back-reference depends on prior RAM or is empty")
-                # The game checks the size only after a whole token. Preserve
-                # its final token's tail (up to 254 bytes past logical size).
-                for _ in range(length):
-                    out.append(out[-distance])
-            pos += count
-    return bytes(out)
+    return output
 
 
 class DecoderOracle:
@@ -107,7 +81,7 @@ def sha256(data):
 
 
 def inspect(disc_path: Path, framework_root: Path, oracle_enabled=False,
-            extract_dir: Path | None = None):
+            extract_dir: Path | None = None, work=None):
     started = time.perf_counter()
     with disc_path.open("rb") as stream:
         fingerprint = hashlib.file_digest(stream, "sha1").hexdigest()
@@ -150,7 +124,7 @@ def inspect(disc_path: Path, framework_root: Path, oracle_enabled=False,
             if raw.startswith(b"GAM\0"):
                 entry["kind"] = CODEC
                 try:
-                    prepared = decode_gam(raw)
+                    prepared = decode_gam(raw, framework_root, work)
                     declared = struct.unpack_from("<H", raw, 4)[0] | raw[7] << 8 | raw[6] << 16
                     entry.update(declared_bytes=declared,
                                  final_token_tail_bytes=len(prepared) - declared)
@@ -226,7 +200,7 @@ def main():
     parser.add_argument("--extract-dir", type=Path)
     parser.add_argument("--oracle", action="store_true")
     args = parser.parse_args()
-    report = inspect(args.disc_bin, args.framework_root, args.oracle, args.extract_dir)
+    report = inspect(args.disc_bin, args.framework_root, args.oracle, args.extract_dir, args.report.resolve().parent)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))

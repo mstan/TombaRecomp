@@ -25,3 +25,10 @@ add_executable(tomba-us-resident-tests
 target_include_directories(tomba-us-resident-tests PRIVATE
     "${TOMBA_ROOT}/src/mods" "${PSXRECOMP_ROOT}/runtime/include")
 target_compile_features(tomba-us-resident-tests PRIVATE cxx_std_17)
+
+include("${PSXRECOMP_ROOT}/cmake/PsxTitle.cmake")
+include("${PSXRECOMP_ROOT}/external/shared-cores/recomp-mod-core/cmake/RecompModHash.cmake")
+foreach(importer tombi-resident-tests tomba-us-resident-tests)
+    psxrecomp_use_compression(${importer})
+    target_link_libraries(${importer} PRIVATE recomp-mod-core::hash)
+endforeach()

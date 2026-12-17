@@ -208,6 +208,7 @@ Builds on **Windows (MSVC/MinGW)**, **macOS (Apple Silicon & Intel)**, and **Lin
 
 Requirements:
 
+- Stable Rust and Cargo for GAM decoding. MinGW builds need the `x86_64-pc-windows-gnu` Rust target.
 - A C/C++ toolchain (MSVC/MinGW, Apple Clang, or Clang/GCC) and CMake 3.20+.
 - Tomba! (USA, SCUS-94236) disc image (`.cue` + `.bin`, `.bin`, `.img`, `.iso`,
   Steam `.car`, or `.chd`). Not included.

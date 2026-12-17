@@ -6,6 +6,7 @@
 "widescreen_mod" = "tomba.enhancement.widescreen"
 
 ["build"]
+"compression" = true
 "release_tcp_debug" = true
 "release_diag_rings" = true
 "netplay" = false
