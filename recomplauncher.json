@@ -23,7 +23,8 @@
       "PSX_RESIDENT_CACHE": "{data}/cache/seamless",
       "PSXRECOMP_KEYBOARD_PROFILES_DIR": "{data}/keyboard-profiles",
       "XDG_CACHE_HOME": "{data}/cache"
-    }
+    },
+    "opens": "game"
   },
   "saves": [
     "{install}/saves",
