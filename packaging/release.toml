@@ -27,7 +27,7 @@
 
 ["payload"]
 "start_here" = "packaging/release/OPTIMIZATION_START_HERE.txt"
-"files" = ["README.md", "RELEASE_NOTES.md", "docs/ARCHIPELAGO.md", "docs/regional/audio-sync.md"]
+"files" = ["README.md", "RELEASE_NOTES.md", "docs/ARCHIPELAGO.md", "docs/regional/audio-sync.md", "recomplauncher.json"]
 
 ["linux"]
 "desktop_file" = "packaging/linux/io.github.mstan.TombaRecomp.desktop"

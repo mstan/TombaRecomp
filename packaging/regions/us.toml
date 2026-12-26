@@ -26,7 +26,7 @@
 ["payload"]
 "game_options" = true
 "start_here" = "packaging/regions/us-START_HERE.txt"
-"files" = [{"from" = "README.md", "to" = "README.md"}, "RELEASE_NOTES.md", "LICENSE", "PERMISSIONS.md", "docs/FRAME_INTERPOLATION.md", "docs/GAMEPLAY_MODS.md", {"from" = "docs/HD_TEXTURE_PACKS.md", "to" = "docs/HD_TEXTURE_PACKS.md"}, {"from" = "psxrecomp/docs/DUCKSTATION_TEXTURE_FORMAT.md", "to" = "docs/DUCKSTATION_TEXTURE_FORMAT.md"}, {"from" = "eu/release/licenses/Lato-OFL.txt", "to" = "licenses/Lato-OFL.txt"}, {"from" = "eu/release/licenses/NotoSansSymbols2-OFL.txt", "to" = "licenses/NotoSansSymbols2-OFL.txt"}]
+"files" = [{"from" = "README.md", "to" = "README.md"}, "RELEASE_NOTES.md", "LICENSE", "PERMISSIONS.md", "docs/FRAME_INTERPOLATION.md", "docs/GAMEPLAY_MODS.md", {"from" = "docs/HD_TEXTURE_PACKS.md", "to" = "docs/HD_TEXTURE_PACKS.md"}, {"from" = "psxrecomp/docs/DUCKSTATION_TEXTURE_FORMAT.md", "to" = "docs/DUCKSTATION_TEXTURE_FORMAT.md"}, {"from" = "eu/release/licenses/Lato-OFL.txt", "to" = "licenses/Lato-OFL.txt"}, {"from" = "eu/release/licenses/NotoSansSymbols2-OFL.txt", "to" = "licenses/NotoSansSymbols2-OFL.txt"}, "recomplauncher.json"]
 
 ["linux"]
 "desktop_file" = "packaging/linux/io.github.mstan.TombaRecomp.desktop"

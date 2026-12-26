@@ -49,6 +49,7 @@ starvation_dump.jsonl
 # Diagnostic dumps from debug-server probes (wtrace/fntrace/restore/cdrom/mdec/etc.)
 # and ad-hoc screenshots. Root-level only so audit_notes/*.json stays tracked.
 /*.json
+!/recomplauncher.json
 /*.bmp
 /*.bin
 /*.png
