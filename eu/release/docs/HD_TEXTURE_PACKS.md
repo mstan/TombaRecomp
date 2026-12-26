@@ -33,7 +33,7 @@ Installed does not mean all areas, fonts or five translated menus are replaced.
 
 ## Creating a pack
 
-See [the texture format guide](DUCKSTATION_TEXTURE_FORMAT.md) for source keys,
+See [the texture format guide](HASHED_TEXTURE_FORMAT.md) for source keys,
 PNG/JPEG/WebP naming, dimensions, transparency and config.yaml support.
 Capture-only use remains available: leave Load replacements OFF and enable
 Dump textures. Exit normally to finish PNGs under the selected folder's dumps.

@@ -97,7 +97,7 @@ uploads from the game before they can match again. Page-based matching remains
 available.
 
 See the framework's
-[DuckStation texture format notes](../psxrecomp/docs/DUCKSTATION_TEXTURE_FORMAT.md)
+[texture format notes](../psxrecomp/docs/HASHED_TEXTURE_FORMAT.md)
 for exact naming, hashing, alpha, and configuration support. The first target
 for this workflow is the USA release, `SCUS-94236`.
 

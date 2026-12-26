@@ -87,4 +87,4 @@ only these five example files from `replacements/`; keep your own edits and
 retaining their filenames also works.
 
 Full usage: [Tomba HD texture guide](https://github.com/mstan/TombaRecomp/blob/master/docs/HD_TEXTURE_PACKS.md).
-Exact supported format: [framework format notes](https://github.com/mstan/psxrecomp/blob/master/docs/DUCKSTATION_TEXTURE_FORMAT.md).
+Exact supported format: [framework format notes](https://github.com/mstan/psxrecomp/blob/master/docs/HASHED_TEXTURE_FORMAT.md).
