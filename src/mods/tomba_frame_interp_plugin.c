@@ -37,7 +37,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#else
 #include <time.h>
+#endif
 
 #define PKG "tomba.enhancement.geometry-interpolation"
 #define FEATURE "geometry-interpolation"
@@ -113,9 +118,17 @@ static int s_diag_check_map;
 static uint8_t s_packet_motion[TFI_MAX_PACKETS];
 static char s_pkt_text[1000];
 static uint64_t diag_now_ns(void) {
+#ifdef _WIN32
+    /* MinGW's msvcrt headers have no timespec_get. */
+    LARGE_INTEGER now, per_second;
+    QueryPerformanceCounter(&now);
+    QueryPerformanceFrequency(&per_second);
+    return (uint64_t)((double)now.QuadPart * 1e9 / (double)per_second.QuadPart);
+#else
     struct timespec ts;
     timespec_get(&ts, TIME_UTC);
     return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+#endif
 }
 static char s_bad_text[256];   /* last refused packet (diagnostic text only) */
 static char s_split_text[1024]; /* last in-between's shared-vertex splits */

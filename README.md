@@ -82,7 +82,7 @@ Shared developer entry: `python psxrecomp/tools/package_title_release.py package
 ## Status
 
 The game is playable from BIOS boot through gameplay. Current stable release:
-**v1.0.0**, for the USA disc. Windows is the primary release; the experimental
+**v1.1.0**, for the USA disc. Windows is the primary release; the experimental
 Linux build is delivered when verified. Historical releases and regional source
 targets remain available.
 
@@ -372,6 +372,37 @@ speed and the D-pad works at the same time — no mode toggle.
 Release builds include `input.ini` next to `TombaRecomp.exe`. Edit it to change
 controller device index, deadzone, or button mapping; the analog deadzone is
 also adjustable in the launcher (Settings → Controller).
+
+### Shortcuts on a controller
+
+**Settings → Hotkeys** lists every shortcut with its key and, when Player 1's
+input source is a gamepad, a **Controller** button. Click it, then press a
+button or hold several together (for example Select + R2). A single game button
+is used together with Select, so it cannot fire while you play. Backspace
+clears a shortcut, Esc cancels. Fast-forward (hold) is Select + L1 and Save
+states is Select + R1 until you change them; Fast-forward toggle, Fullscreen,
+volume, the FPS readout, Quick save and Quick load start without a controller
+shortcut.
+
+### A controller the launcher does not recognise
+
+Older DirectInput pads and USB adapters may have no known button layout. The
+Input menu then shows the device's name and a 32-character ID instead of
+offering it. Put a text file named `gamecontrollerdb.txt` next to
+`TombaRecomp.exe` (or next to the AppImage) with a line for that ID, and start
+the game again; the launcher and the game both read it. The community list at
+<https://github.com/mdqinc/SDL_GameControllerDB> covers many pads and can be used
+as it is. A tool such as SDL2 Gamepad Tool can write the line for a pad that is
+not in the list.
+
+## Tearing
+
+Leave **VSync** at **On** (Settings → Display); it is the default and works on
+60 Hz and faster displays. **Off** and **VRR** show each frame at once, so they
+can tear unless the display itself has G-SYNC or FreeSync enabled. **Adaptive**
+can tear when a frame is late. VSync cannot help when the display refreshes
+more slowly than the game (59.94 Hz), or when the graphics driver's own control
+panel forces it off for the game.
 
 ## Memory Cards
 
