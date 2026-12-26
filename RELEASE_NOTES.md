@@ -1,5 +1,22 @@
 # Tomba! (USA) release notes
 
+## 1.1.0
+
+Controller shortcuts: every shortcut in Settings > Hotkeys, including
+Fast-forward toggle, Fullscreen, volume and Quick save, can now be set to a
+controller button or several buttons held together.
+
+Controllers: the launcher and the game open controllers the same way. A
+connected pad with no known button layout is now named, with what to do about
+it. A `gamecontrollerdb.txt` next to the game adds a layout.
+
+Widescreen costs far less processor time. In our test it had more than doubled
+the work per frame; about 60% of that extra cost is gone and the picture is the
+same.
+
+VSync: Adaptive now works on displays faster than 60 Hz, and On no longer
+switches itself off after a few unrelated slow frames.
+
 ## 1.0.1
 
 Removes the retired shared Frame interpolation, Smooth motion and
