@@ -3,6 +3,8 @@ Tomba! (USA) @VERSION@ - Windows x64
 Run TombaRecomp.exe, select your own supported disc, then Launch.
 OpenBIOS is bundled. Keep the whole folder together. Controller mappings and
 features are available in the launcher. Memory cards remain in saves/.
+Controller not recognised? Put a gamecontrollerdb.txt next to TombaRecomp.exe;
+README.md explains how. Controller shortcuts are under Settings / Hotkeys.
 This archive contains no game disc, retail BIOS, personal settings or saves.
 Read RELEASE_NOTES.md for validation coverage and known limitations.
 
