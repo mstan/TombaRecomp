@@ -112,10 +112,11 @@ follow-ups. See the release page for the evidence attached to each version.
   speedrun timer, one combined dwarf departure scene and quick Charity Wings
   access. Each is optional and enabled for fresh settings; the timer requires
   OpenGL. See [controls and limits](docs/GAMEPLAY_MODS.md).
-- **Optional frame interpolation.** Adds geometry-based in-between images for
-  displays above 60 Hz while preserving the game's original speed. Currently
-  USA/OpenGL/4:3 only and off by default. See [requirements and limits](docs/FRAME_INTERPOLATION.md).
-  These five mods were contributed by [RaikouSRL](https://github.com/RaikouSRL).
+- **Optional frame interpolation.** The shared OpenGL mod adds intermediate
+  images while preserving game speed. It starts off and works with Widescreen.
+  See [requirements and limits](docs/FRAME_INTERPOLATION.md).
+
+  The four convenience mods and the original geometry interpolation were contributed by [RaikouSRL](https://github.com/RaikouSRL).
 - **Native geometry batches.** The release replaces three costly polygon
   loops while preserving the widescreen renderer's full widescreen scene.
   Developers can build the maintained reference with

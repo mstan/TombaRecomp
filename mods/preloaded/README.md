@@ -8,13 +8,13 @@ Quick Sort Inventory, In-Game Timer, Dwarves Leave Together and Quick Charity
 Wings mods are also enabled by default. Saved player choices are preserved.
 See [gameplay and timer controls](../../docs/GAMEPLAY_MODS.md).
 
-[Frame Interpolation](../../docs/FRAME_INTERPOLATION.md) is experimental and off
-by default. It requires OpenGL, render/present threads, a display above 60 Hz and
-Widescreen off. Game logic retains its original rate.
+[Frame interpolation](../../docs/FRAME_INTERPOLATION.md) comes from the engine
+and starts off. It works with OpenGL and Widescreen. The game keeps its
+original speed.
 
 CD Speed and host-paced Fast Loading packages are excluded from player releases
 by the shared engine. Seamless Loading retains its existing package and feature
 identifiers so saved choices continue to apply.
 
-The five convenience and interpolation mods were contributed by
+The four convenience mods and the original geometry interpolation were contributed by
 [RaikouSRL](https://github.com/RaikouSRL).
